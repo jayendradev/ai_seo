@@ -49,3 +49,10 @@ redirect_urls = [ "https://seoi.in/auth/callback" ]
 url = "https://seoi.in/proxy/seoi"
 subpath = "seoi"
 prefix = "apps"
+
+# Required for apps with theme extensions / app proxy (storefront network access).
+# Empty list is valid: storefront code doesn't load external APIs/CDNs.
+# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
+[network_access]
+allowed_sources = []
+allowed_navigation_hosts = ["seoi.in"]
