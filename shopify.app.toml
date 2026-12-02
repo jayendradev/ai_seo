@@ -1,12 +1,10 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-handle = "ai-product-descriptions-seo"
-
 client_id = "3b46a7d5b955f46d2298724437e64a02"
 name = "SEOi — AI SEO & PaySync"
-# /app is the embedded home — opening bare / shows the public shop-domain form.
 application_url = "https://seoi.in/app"
 embedded = true
+handle = "ai-product-descriptions-seo"
 
 [build]
 automatically_update_urls_on_dev = true
@@ -15,30 +13,28 @@ automatically_update_urls_on_dev = true
 api_version = "2026-04"
 
   [[webhooks.subscriptions]]
-  uri = "/webhooks/app/uninstalled"
-  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/products"
+  topics = [ "products/update", "products/delete", "products/create" ]
 
   [[webhooks.subscriptions]]
   uri = "/webhooks/app/scopes_update"
   topics = [ "app/scopes_update" ]
 
   [[webhooks.subscriptions]]
-  uri = "/webhooks/products"
-  topics = [ "products/create", "products/update", "products/delete" ]
-
-  [[webhooks.subscriptions]]
-  uri = "/webhooks/compliance"
-  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
 
   [[webhooks.subscriptions]]
   uri = "/webhooks/app/subscriptions/update"
   topics = [ "app_subscriptions/update" ]
 
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-# PaySync needs order scopes. After Shopify approves "read all orders", include read_all_orders.
-# Reopen the app so the merchant re-approves OAuth scopes.
-scopes = "read_content,read_inventory,read_locations,read_online_store_navigation,read_products,write_app_proxy,write_inventory,write_online_store_navigation,write_products,read_orders,write_orders,read_all_orders,read_fulfillments"
+scopes = "read_all_orders,read_content,read_fulfillments,read_inventory,read_locations,read_online_store_navigation,read_orders,read_products,write_app_proxy,write_inventory,write_online_store_navigation,write_orders,write_products"
 optional_scopes = [ ]
 use_legacy_install_flow = false
 
@@ -50,9 +46,6 @@ url = "https://seoi.in/proxy/seoi"
 subpath = "seoi"
 prefix = "apps"
 
-# Required for apps with theme extensions / app proxy (storefront network access).
-# Empty list is valid: storefront code doesn't load external APIs/CDNs.
-# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
 [network_access]
-allowed_sources = []
-allowed_navigation_hosts = ["seoi.in"]
+allowed_sources = [ ]
+allowed_navigation_hosts = [ "seoi.in" ]

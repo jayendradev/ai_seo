@@ -10,12 +10,15 @@ export function MarketingShell({
   lastShop,
   appStoreUrl,
   children,
+  homeLayout = false,
 }: {
   path: "/" | "/shopify-seo" | "/shopify-paypal-tracking";
   showForm: boolean;
   lastShop: string;
   appStoreUrl: string;
   children: ReactNode;
+  /** Homepage uses draft-style hero; hide duplicate install block. */
+  homeLayout?: boolean;
 }) {
   return (
     <div className="mkt">
@@ -30,51 +33,54 @@ export function MarketingShell({
       />
       <nav className="mkt-nav">
         <a className="mkt-brand" href="/">
-          SEOi
+          <span className="mkt-brand-mark" aria-hidden="true">
+            S
+          </span>
+          SEOi <em>for Shopify</em>
         </a>
         <div className="mkt-links">
-          <a className={path === "/shopify-seo" ? "active" : ""} href="/shopify-seo">
-            Product SEO
-          </a>
-          <a
-            className={path === "/shopify-paypal-tracking" ? "active" : ""}
-            href="/shopify-paypal-tracking"
-          >
-            PaySync
-          </a>
-          <a href="https://support.seoi.in/faq">Docs</a>
-          <a href={appStoreUrl} target="_blank" rel="noreferrer">
-            Install free
+          {!homeLayout ? (
+            <>
+              <a
+                className={path === "/shopify-seo" ? "active" : ""}
+                href="/shopify-seo"
+              >
+                Product SEO
+              </a>
+              <a
+                className={path === "/shopify-paypal-tracking" ? "active" : ""}
+                href="/shopify-paypal-tracking"
+              >
+                PaySync
+              </a>
+              <a href="https://support.seoi.in/faq">Docs</a>
+            </>
+          ) : null}
+          <a className="mkt-pill" href={appStoreUrl} target="_blank" rel="noreferrer">
+            Shopify App
           </a>
         </div>
       </nav>
 
       <main className="mkt-wrap">{children}</main>
 
-      <section className="mkt-wrap" id="install">
-        <div className="mkt-panel mkt-panel-install">
-          <p className="mkt-note">New to SEOi</p>
-          <h2>Install SEOi – start free</h2>
-          <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-            One Shopify app for AI product SEO and PayPal tracking sync. Free plan
-            available — no coding required.
-          </p>
-          <div className="mkt-actions">
-            <a className="mkt-btn mkt-btn-primary" href={appStoreUrl}>
-              Install on Shopify
-            </a>
-            <a className="mkt-btn mkt-btn-secondary" href="#pricing">
-              View pricing
-            </a>
-            <a
-              className="mkt-btn mkt-btn-secondary"
-              href="https://support.seoi.in/faq"
-            >
-              Read documentation
-            </a>
+      {!homeLayout ? (
+        <section className="mkt-wrap" id="install">
+          <div className="mkt-panel mkt-panel-install">
+            <p className="mkt-note">New to SEOi</p>
+            <h2>Install SEOi – start free</h2>
+            <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
+              One Shopify app for AI product SEO and PayPal tracking sync. Free
+              plan available — no coding required.
+            </p>
+            <div className="mkt-actions">
+              <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
+                Install on Shopify →
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {showForm ? (
         <section className="mkt-wrap" id="open-app">
