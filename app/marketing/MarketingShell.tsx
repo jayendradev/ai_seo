@@ -40,30 +40,54 @@ export function MarketingShell({
             className={path === "/shopify-paypal-tracking" ? "active" : ""}
             href="/shopify-paypal-tracking"
           >
-            PayPal tracking
+            PaySync
           </a>
+          <a href="https://support.seoi.in/faq">Docs</a>
           <a href={appStoreUrl} target="_blank" rel="noreferrer">
-            Install on Shopify
+            Install free
           </a>
         </div>
       </nav>
+
       <main className="mkt-wrap">{children}</main>
+
       <section className="mkt-wrap" id="install">
-        <div className="mkt-panel">
-          <h2>One Shopify app. One install.</h2>
+        <div className="mkt-panel mkt-panel-install">
+          <p className="mkt-note">New to SEOi</p>
+          <h2>Install SEOi – start free</h2>
           <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-            SEO tools and PaySync live in the same SEOi app. Install once, then
-            open the workspace you need inside Shopify Admin.
+            One Shopify app for AI product SEO and PayPal tracking sync. Free plan
+            available — no coding required.
           </p>
-          <div className="mkt-actions" style={{ marginBottom: "1rem" }}>
+          <div className="mkt-actions">
             <a className="mkt-btn mkt-btn-primary" href={appStoreUrl}>
-              Install from the Shopify App Store
+              Install on Shopify
+            </a>
+            <a className="mkt-btn mkt-btn-secondary" href="#pricing">
+              View pricing
+            </a>
+            <a
+              className="mkt-btn mkt-btn-secondary"
+              href="https://support.seoi.in/faq"
+            >
+              Read documentation
             </a>
           </div>
-          {showForm ? (
+        </div>
+      </section>
+
+      {showForm ? (
+        <section className="mkt-wrap" id="open-app">
+          <div className="mkt-panel mkt-panel-login">
+            <p className="mkt-note">Existing customers</p>
+            <h2>Open app / existing customer login</h2>
+            <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
+              Already installed SEOi? Enter your{" "}
+              <code>.myshopify.com</code> shop domain to open the app in Admin.
+            </p>
             <Form className="mkt-form" method="post" action="/auth/login">
               <label>
-                <span>Or open with your shop domain</span>
+                <span>Shop domain</span>
                 <input
                   type="text"
                   name="shop"
@@ -75,14 +99,16 @@ export function MarketingShell({
               <p className="mkt-hint">Example: store.myshopify.com</p>
               <button type="submit">Open app</button>
             </Form>
-          ) : null}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
+
       <footer className="mkt-footer">
-        <span>© SEOi · one Shopify app</span>
+        <span>© SEOi · Shopify SEO &amp; PaySync</span>
         <a href="https://support.seoi.in/privacy-policy">Privacy</a>
         <a href="https://support.seoi.in/support">Support</a>
         <a href="https://support.seoi.in/faq">FAQ</a>
+        <a href="#open-app">Open app</a>
       </footer>
     </div>
   );

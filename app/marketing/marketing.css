@@ -61,6 +61,129 @@
   margin-bottom: 1.75rem;
 }
 
+.mkt-fine {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.mkt-fine a {
+  font-weight: 650;
+}
+
+.mkt-hero-visual {
+  margin: 0.35rem 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  background: #fff;
+}
+
+.mkt-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mkt-checklist {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mkt-checklist li {
+  position: relative;
+  padding-left: 1.55rem;
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.mkt-checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: #0d9488;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.mkt-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .mkt-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mkt-split-col {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.mkt-split-col h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.mkt-split-col p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.mkt-split-col ul {
+  margin: 0.15rem 0;
+  padding-left: 1.15rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.mkt-text-link {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mkt-guide-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.mkt-panel-install,
+.mkt-panel-login {
+  border-color: #99f6e4;
+}
+
+.mkt-panel-login {
+  background: linear-gradient(180deg, #f0fdfa 0%, #fff 55%);
+}
+
+.mkt-panel-login code {
+  font-size: 0.9em;
+  background: #ecfeff;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+}
+
 .mkt-kicker {
   margin: 0;
   font-size: 0.78rem;
