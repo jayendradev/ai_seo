@@ -130,16 +130,32 @@ export default function Home() {
 
       <section className="mkt-panel mkt-developer" id="developer">
         <p className="mkt-note">Developer &amp; support</p>
-        <h2>Built by jayendra.online — get free credits</h2>
+        <h2>Built by jayendra.online — install, review &amp; get free credits</h2>
         <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-          Need help, a walkthrough, or extra AI credits for a{" "}
-          <strong>real live Shopify store</strong>? Contact the developer
-          directly. Free-plan installs are available to everyone; bonus credits
-          are for genuine merchant stores (not throwaway test shops).
+          Real store owners: install <strong>AI SEO &amp; PaySync</strong>, try
+          it on your live shop, leave an <strong>honest App Store review</strong>{" "}
+          if it helped, then contact the developer for{" "}
+          <strong>free bonus AI credits</strong>. Credits are for genuine
+          merchant stores after a short check — not for throwaway test shops.
         </p>
-        <ul className="mkt-steps" style={{ listStyle: "disc" }}>
+        <ol className="mkt-steps">
           <li>
-            Visit{" "}
+            <strong>Install</strong> from the{" "}
+            <a href={appStoreUrl} target="_blank" rel="noreferrer">
+              Shopify App Store
+            </a>{" "}
+            (Free plan) — or search <code>jayendra.online</code>
+          </li>
+          <li>
+            <strong>Use it</strong> on your real store (SEO, ALT text, or
+            PaySync)
+          </li>
+          <li>
+            <strong>Review</strong> the app honestly on the App Store if you’re
+            happy with the results
+          </li>
+          <li>
+            <strong>Contact</strong>{" "}
             <a
               href="https://jayendra.online/"
               target="_blank"
@@ -147,20 +163,20 @@ export default function Home() {
             >
               jayendra.online
             </a>{" "}
-            to contact the developer
+            with your <code>.myshopify.com</code> domain to claim free credits
           </li>
-          <li>
-            Share your <code>.myshopify.com</code> domain and what you need
-            (SEO credits, PaySync help, or onboarding)
-          </li>
-          <li>
-            Eligible real store owners can receive{" "}
-            <strong>free bonus AI credits</strong> after a short verification
-          </li>
-        </ul>
+        </ol>
         <div className="mkt-actions" style={{ marginTop: "1rem" }}>
           <a
             className="mkt-btn mkt-btn-shopify"
+            href={appStoreUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Install free →
+          </a>
+          <a
+            className="mkt-btn mkt-btn-secondary"
             href="https://jayendra.online/"
             target="_blank"
             rel="noreferrer"
@@ -177,9 +193,9 @@ export default function Home() {
           </a>
         </div>
         <p className="mkt-hint" style={{ marginTop: "0.85rem" }}>
-          App Store listing developer:{" "}
-          <strong>jayendra.online</strong> — search that name to find{" "}
-          <strong>AI SEO &amp; PaySync</strong>.
+          Reviews should always be honest and optional. Free credits are offered
+          to verified real store owners who install and use the app — not as
+          payment for a rating.
         </p>
       </section>
     </MarketingShell>
