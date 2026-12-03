@@ -6,9 +6,9 @@ import { loadMarketingInstall } from "../marketing/shopify-public.server";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
-    title: "Shopify product SEO and image ALT text | SEOi",
+    title: "Shopify SEO App | AI Titles, Descriptions & ALT Text – SEOi",
     description:
-      "Write AI product titles, descriptions, and image ALT text in Shopify Admin. Scan missing ALT text and apply updates. Part of the SEOi app — one install.",
+      "SEOi is a Shopify SEO app for AI product titles, descriptions, and bulk image ALT text. Scan missing ALT text and apply updates in Admin — free plan available.",
     path: "/shopify-seo",
   });
 

@@ -142,6 +142,20 @@
   padding: 0.25rem 0 0.5rem;
 }
 
+.mkt-home-h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.mkt-home-lead {
+  max-width: 40rem;
+  font-size: 1.02rem;
+}
+
 .mkt-sr-only {
   position: absolute;
   width: 1px;
@@ -448,6 +462,29 @@
   padding-left: 1.15rem;
   color: #334155;
   line-height: 1.6;
+}
+
+.mkt-explore {
+  border-color: #ddd6fe;
+  background: linear-gradient(180deg, #f5f3ff 0%, #fff 50%);
+}
+
+.mkt-internal-links {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.mkt-internal-links a {
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.mkt-internal-links a:hover {
+  text-decoration: underline;
 }
 
 .mkt-find-install {

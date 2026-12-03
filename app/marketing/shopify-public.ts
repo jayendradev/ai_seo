@@ -11,6 +11,7 @@ export function marketingMeta(input: {
   description: string;
   path: string;
   image?: string;
+  imageAlt?: string;
 }) {
   const url = `${MARKETING_ORIGIN}${input.path}`;
   const image = input.image
@@ -18,13 +19,18 @@ export function marketingMeta(input: {
       ? input.image
       : `${MARKETING_ORIGIN}${input.image}`
     : undefined;
+  const imageAlt =
+    input.imageAlt ||
+    "SEOi Shopify app for AI product SEO and PayPal order sync";
 
   const tags = [
     { title: input.title },
     { name: "description", content: input.description },
-    { name: "robots", content: "index, follow" },
+    { name: "robots", content: "index, follow, max-image-preview:large" },
+    { name: "author", content: "jayendra.online" },
     { tagName: "link", rel: "canonical", href: url },
     { property: "og:type", content: "website" },
+    { property: "og:locale", content: "en_US" },
     { property: "og:site_name", content: "SEOi" },
     { property: "og:title", content: input.title },
     { property: "og:description", content: input.description },
@@ -40,7 +46,12 @@ export function marketingMeta(input: {
   if (image) {
     tags.push(
       { property: "og:image", content: image },
+      { property: "og:image:alt", content: imageAlt },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1600" },
+      { property: "og:image:height", content: "900" },
       { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: imageAlt },
     );
   }
 

@@ -7,38 +7,106 @@ import {
 } from "../../marketing/shopify-public";
 import { loadMarketingInstall } from "../../marketing/shopify-public.server";
 
+const HOME_TITLE =
+  "Shopify SEO App & PayPal Sync | SEOi – AI Product Optimization";
+const HOME_DESCRIPTION =
+  "SEOi is a Shopify SEO app for AI product titles, descriptions, and ALT text, plus PayPal tracking sync with Shopify orders. Free plan available.";
+const HOME_IMAGE_ALT =
+  "SEOi Shopify app dashboard showing AI product SEO optimization and PayPal order synchronization.";
+
 export const meta: MetaFunction = () =>
   marketingMeta({
-    title: "SEOi – Shopify SEO App & PayPal Sync | AI Product Optimization",
-    description:
-      "Optimize Shopify product SEO with AI and simplify PayPal payment synchronization with Shopify orders. Manage SEO and PaySync in one app.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     path: "/",
     image: HERO_BANNER_PATH,
+    imageAlt: HOME_IMAGE_ALT,
   });
 
 export const loader = async ({ request }: LoaderFunctionArgs) =>
   loadMarketingInstall(request);
 
 export default function Home() {
-  const { showForm, lastShop, appStoreUrl, origin } =
+  const { showForm, lastShop, appStoreUrl, origin, showPaySync } =
     useLoaderData<typeof loader>();
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SEOi",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Shopify",
-    url: origin,
-    image: `${origin}${HERO_BANNER_PATH}`,
-    description:
-      "Optimize Shopify product SEO with AI and sync PayPal tracking with Shopify orders in one app.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Free plan available",
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${origin}/#organization`,
+        name: "SEOi",
+        legalName: "jayendra.online",
+        url: origin,
+        logo: `${origin}${HERO_BANNER_PATH}`,
+        description:
+          "SEOi is a Shopify software brand for AI product SEO and PayPal order tracking sync.",
+        sameAs: ["https://jayendra.online/", appStoreUrl],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          url: "https://support.seoi.in/support",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: origin,
+        name: "SEOi",
+        description: HOME_DESCRIPTION,
+        publisher: { "@id": `${origin}/#organization` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${origin}/#webpage`,
+        url: origin,
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        isPartOf: { "@id": `${origin}/#website` },
+        about: { "@id": `${origin}/#app` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${origin}${HERO_BANNER_PATH}`,
+          description: HOME_IMAGE_ALT,
+        },
+        inLanguage: "en",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${origin}/#app`,
+        name: "AI SEO & PaySync",
+        alternateName: ["SEOi", "SEOi AI SEO & PaySync", "Shopify SEO App"],
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: "Shopify SEO App",
+        operatingSystem: "Web, Shopify",
+        url: origin,
+        image: `${origin}${HERO_BANNER_PATH}`,
+        description: HOME_DESCRIPTION,
+        downloadUrl: appStoreUrl,
+        installUrl: appStoreUrl,
+        author: { "@id": `${origin}/#organization` },
+        publisher: { "@id": `${origin}/#organization` },
+        sameAs: [appStoreUrl, "https://jayendra.online/"],
+        featureList: [
+          "AI product titles and descriptions",
+          "Bulk image ALT text optimization",
+          "AI product image generation",
+          "IndexNow and SEO suite tools",
+          "PayPal tracking sync with Shopify orders",
+        ],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          category: "Free plan available",
+          description: "Free plan available; paid plans unlock higher limits",
+          url: appStoreUrl,
+          availability: "https://schema.org/InStock",
+        },
+      },
+    ],
   };
 
   return (
@@ -56,31 +124,73 @@ export default function Home() {
 
       {/* Draft composition: banner is the designed landing visual */}
       <header className="mkt-draft">
-        <h1 className="mkt-sr-only">
-          All-in-One Shopify App for Product SEO &amp; PayPal Sync
-        </h1>
         <figure className="mkt-draft-visual">
           <img
             src={HERO_BANNER_PATH}
             width={1600}
             height={900}
-            alt="SEOi Shopify app dashboard showing AI product SEO optimization and PayPal order synchronization."
+            alt={HOME_IMAGE_ALT}
             decoding="async"
             fetchPriority="high"
           />
         </figure>
         <div className="mkt-draft-cta">
+          <h1 className="mkt-home-h1">
+            All-in-One Shopify App for{" "}
+            <span className="mkt-accent-seo">Product SEO</span> &amp;{" "}
+            <span className="mkt-accent-paypal">PayPal Sync</span>
+          </h1>
+          <p className="mkt-lead mkt-home-lead">
+            AI product titles, descriptions, and image ALT text—plus PayPal
+            tracking sync with Shopify orders. One install. Free plan available.
+          </p>
           <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
             Install on Shopify → Free plan
           </a>
           <p className="mkt-fine">
-            Free plan available · Quick setup · No coding ·{" "}
-            <a href="/shopify-seo">See how it works</a>
-            {" · "}
-            <a href="https://support.seoi.in/faq">Read documentation</a>
+            Free plan available · Quick setup · No coding
           </p>
         </div>
       </header>
+
+      <section className="mkt-panel mkt-explore" id="explore">
+        <p className="mkt-note">Explore SEOi</p>
+        <h2>Shopify SEO app pages &amp; PayPal integration</h2>
+        <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
+          Technical SEO tags are only the foundation. Use these pages for clear
+          search intent, then install from the App Store.
+        </p>
+        <ul className="mkt-internal-links">
+          <li>
+            <a href="/shopify-seo">Shopify SEO app</a> — AI titles, descriptions,
+            and bulk image ALT text
+          </li>
+          {showPaySync ? (
+            <li>
+              <a href="/shopify-paypal-tracking">
+                PayPal Shopify integration
+              </a>{" "}
+              — sync fulfillment tracking to PayPal with PaySync
+            </li>
+          ) : null}
+          <li>
+            <a href="https://jayendra.online/" target="_blank" rel="noreferrer">
+              About SEOi / developer
+            </a>{" "}
+            — brand &amp; contact at jayendra.online
+          </li>
+          <li>
+            <a
+              href="https://support.seoi.in/support"
+              target="_blank"
+              rel="noreferrer"
+            >
+              SEOi contact &amp; support
+            </a>{" "}
+            — help for merchants
+          </li>
+        </ul>
+      </section>
 
       <section className="mkt-panel mkt-find-install" id="find-install">
         <p className="mkt-note">Shopify App Store</p>

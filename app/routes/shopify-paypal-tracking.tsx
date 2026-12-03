@@ -6,9 +6,9 @@ import { loadMarketingInstall } from "../marketing/shopify-public.server";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
-    title: "Sync Shopify fulfillment tracking to PayPal | SEOi PaySync",
+    title: "PayPal Shopify Integration | Sync Tracking with PaySync – SEOi",
     description:
-      "PaySync sends Shopify fulfillment tracking numbers to PayPal. It reads order and payment-gateway data. It does not process payments. One SEOi install.",
+      "PayPal Shopify integration with SEOi PaySync: send Shopify fulfillment tracking numbers to PayPal. Does not process payments. Free plan available.",
     path: "/shopify-paypal-tracking",
   });
 

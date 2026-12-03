@@ -39,23 +39,19 @@ export function MarketingShell({
           SEOi <em>for Shopify</em>
         </a>
         <div className="mkt-links">
-          {!homeLayout ? (
-            <>
-              <a
-                className={path === "/shopify-seo" ? "active" : ""}
-                href="/shopify-seo"
-              >
-                Product SEO
-              </a>
-              <a
-                className={path === "/shopify-paypal-tracking" ? "active" : ""}
-                href="/shopify-paypal-tracking"
-              >
-                PaySync
-              </a>
-              <a href="https://support.seoi.in/faq">Docs</a>
-            </>
-          ) : null}
+          <a
+            className={path === "/shopify-seo" ? "active" : ""}
+            href="/shopify-seo"
+          >
+            Shopify SEO app
+          </a>
+          <a
+            className={path === "/shopify-paypal-tracking" ? "active" : ""}
+            href="/shopify-paypal-tracking"
+          >
+            PayPal Shopify integration
+          </a>
+          <a href="https://support.seoi.in/support">Contact</a>
           <a className="mkt-pill" href={appStoreUrl} target="_blank" rel="noreferrer">
             Shopify App
           </a>
