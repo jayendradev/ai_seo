@@ -127,6 +127,61 @@ export default function Home() {
           of unrelated SEO apps.
         </p>
       </section>
+
+      <section className="mkt-panel mkt-developer" id="developer">
+        <p className="mkt-note">Developer &amp; support</p>
+        <h2>Built by jayendra.online — get free credits</h2>
+        <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
+          Need help, a walkthrough, or extra AI credits for a{" "}
+          <strong>real live Shopify store</strong>? Contact the developer
+          directly. Free-plan installs are available to everyone; bonus credits
+          are for genuine merchant stores (not throwaway test shops).
+        </p>
+        <ul className="mkt-steps" style={{ listStyle: "disc" }}>
+          <li>
+            Visit{" "}
+            <a
+              href="https://jayendra.online/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              jayendra.online
+            </a>{" "}
+            to contact the developer
+          </li>
+          <li>
+            Share your <code>.myshopify.com</code> domain and what you need
+            (SEO credits, PaySync help, or onboarding)
+          </li>
+          <li>
+            Eligible real store owners can receive{" "}
+            <strong>free bonus AI credits</strong> after a short verification
+          </li>
+        </ul>
+        <div className="mkt-actions" style={{ marginTop: "1rem" }}>
+          <a
+            className="mkt-btn mkt-btn-shopify"
+            href="https://jayendra.online/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Contact developer →
+          </a>
+          <a
+            className="mkt-btn mkt-btn-secondary"
+            href="https://support.seoi.in/support"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open support
+          </a>
+        </div>
+        <p className="mkt-hint" style={{ marginTop: "0.85rem" }}>
+          App Store listing developer:{" "}
+          <strong>jayendra.online</strong> — search that name to find{" "}
+          <strong>AI SEO &amp; PaySync</strong>.
+        </p>
+      </section>
     </MarketingShell>
   );
 }

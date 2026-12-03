@@ -119,6 +119,9 @@ export function MarketingShell({
 
       <footer className="mkt-footer">
         <span>© SEOi · Shopify SEO &amp; PaySync</span>
+        <a href="https://jayendra.online/" target="_blank" rel="noreferrer">
+          Developer
+        </a>
         <a href="https://support.seoi.in/privacy-policy">Privacy</a>
         <a href="https://support.seoi.in/support">Support</a>
         <a href="https://support.seoi.in/faq">FAQ</a>

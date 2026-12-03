@@ -455,6 +455,11 @@
   background: linear-gradient(180deg, #ecfdf5 0%, #fff 48%);
 }
 
+.mkt-developer {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #fff 50%);
+}
+
 .mkt-steps {
   margin: 0;
   padding-left: 1.25rem;
