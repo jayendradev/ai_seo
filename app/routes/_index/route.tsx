@@ -71,7 +71,7 @@ export default function Home() {
         </figure>
         <div className="mkt-draft-cta">
           <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
-            Install on Shopify →
+            Install on Shopify → Free plan
           </a>
           <p className="mkt-fine">
             Free plan available · Quick setup · No coding ·{" "}
@@ -81,6 +81,52 @@ export default function Home() {
           </p>
         </div>
       </header>
+
+      <section className="mkt-panel mkt-find-install" id="find-install">
+        <p className="mkt-note">Shopify App Store</p>
+        <h2>How to find &amp; install AI SEO &amp; PaySync</h2>
+        <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
+          Searching only “SEO” shows thousands of apps. Use the developer name
+          or the direct link below — then click <strong>Install</strong> and
+          choose the <strong>Free</strong> plan.
+        </p>
+
+        <ol className="mkt-steps">
+          <li>
+            <strong>Easiest:</strong> open the App Store page directly →{" "}
+            <a href={appStoreUrl} target="_blank" rel="noreferrer">
+              apps.shopify.com/ai-product-descriptions-seo
+            </a>
+          </li>
+          <li>
+            <strong>Or search in the App Store:</strong> type{" "}
+            <code>jayendra.online</code> — our app{" "}
+            <strong>AI SEO &amp; PaySync</strong> appears at the top.
+          </li>
+          <li>
+            Click <strong>Install</strong> → start on the{" "}
+            <strong>Free</strong> plan (no coding required).
+          </li>
+        </ol>
+
+        <div className="mkt-actions" style={{ marginTop: "1rem" }}>
+          <a
+            className="mkt-btn mkt-btn-shopify"
+            href={appStoreUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open App Store listing →
+          </a>
+          <a className="mkt-btn mkt-btn-secondary" href="#open-app">
+            Already installed? Open app
+          </a>
+        </div>
+        <p className="mkt-hint" style={{ marginTop: "0.85rem" }}>
+          Tip: avoid searching only “SEOi” or “SEO” — Shopify returns thousands
+          of unrelated SEO apps.
+        </p>
+      </section>
     </MarketingShell>
   );
 }

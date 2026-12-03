@@ -73,9 +73,17 @@ export function MarketingShell({
               One Shopify app for AI product SEO and PayPal tracking sync. Free
               plan available — no coding required.
             </p>
+            <p className="mkt-hint" style={{ marginBottom: "0.85rem" }}>
+              Find it in the App Store by searching{" "}
+              <code>jayendra.online</code>, or open{" "}
+              <a href={appStoreUrl} target="_blank" rel="noreferrer">
+                the listing
+              </a>{" "}
+              → Install → Free plan.
+            </p>
             <div className="mkt-actions">
               <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
-                Install on Shopify →
+                Install on Shopify → Free plan
               </a>
             </div>
           </div>
