@@ -34,9 +34,9 @@ export function MarketingShell({
       <nav className="mkt-nav">
         <a className="mkt-brand" href="/">
           <span className="mkt-brand-mark" aria-hidden="true">
-            S
+            J
           </span>
-          SEOi <em>for Shopify</em>
+          jayendra.online
         </a>
         <div className="mkt-links">
           <a
@@ -125,7 +125,7 @@ export function MarketingShell({
       ) : null}
 
       <footer className="mkt-footer">
-        <span>© SEOi · Shopify SEO &amp; PaySync</span>
+        <span>© jayendra.online · AI SEO &amp; PaySync</span>
         <a href="https://jayendra.online/" target="_blank" rel="noreferrer">
           Developer
         </a>
