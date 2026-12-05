@@ -63,11 +63,20 @@ export function MarketingShell({
       {!homeLayout ? (
         <section className="mkt-wrap" id="install">
           <div className="mkt-panel mkt-panel-install">
-            <p className="mkt-note">New to SEOi</p>
-            <h2>Install SEOi – start free</h2>
+            <p className="mkt-note">
+              {path === "/shopify-paypal-tracking"
+                ? "Start PaySync free"
+                : "New to SEOi"}
+            </p>
+            <h2>
+              {path === "/shopify-paypal-tracking"
+                ? "Install once — open PaySync in Admin"
+                : "Install SEOi – start free"}
+            </h2>
             <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-              One Shopify app for AI product SEO and PayPal tracking sync. Free
-              plan available — no coding required.
+              {path === "/shopify-paypal-tracking"
+                ? "Automatically sync Shopify fulfillment tracking to PayPal and reduce manual order updates. Free plan available — no coding required."
+                : "One Shopify app for AI product SEO and PayPal tracking sync. Free plan available — no coding required."}
             </p>
             <p className="mkt-hint" style={{ marginBottom: "0.85rem" }}>
               Find it in the App Store by searching{" "}
@@ -79,7 +88,9 @@ export function MarketingShell({
             </p>
             <div className="mkt-actions">
               <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
-                Install on Shopify → Free plan
+                {path === "/shopify-paypal-tracking"
+                  ? "Install free — sync tracking to PayPal"
+                  : "Install on Shopify → Free plan"}
               </a>
             </div>
           </div>

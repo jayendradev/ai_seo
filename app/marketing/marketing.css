@@ -630,3 +630,105 @@
   color: var(--mkt-muted);
   line-height: 1.5;
 }
+
+/* PaySync landing */
+.mkt-kicker-paypal {
+  color: var(--mkt-paypal);
+}
+
+.mkt-paysync-hero h1 {
+  max-width: 18ch;
+}
+
+.mkt-paysync-split {
+  margin-top: 0.25rem;
+}
+
+.mkt-problem {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #fef2f2 0%, #fff 55%);
+}
+
+.mkt-solution {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #fff 55%);
+}
+
+.mkt-demo {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #f0f9ff 0%, #fff 45%);
+}
+
+.mkt-demo-steps {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.mkt-demo-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.mkt-demo-card {
+  flex: 1 1 11rem;
+  background: #fff;
+  border: 1px solid var(--mkt-line);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mkt-demo-card-paypal {
+  border-color: #93c5fd;
+  box-shadow: 0 8px 22px rgba(0, 112, 224, 0.08);
+}
+
+.mkt-demo-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mkt-paypal);
+}
+
+.mkt-demo-card p {
+  margin: 0;
+  font-weight: 750;
+  color: var(--mkt-ink);
+}
+
+.mkt-demo-meta {
+  font-weight: 600 !important;
+  color: var(--mkt-soft) !important;
+  font-size: 0.9rem;
+}
+
+.mkt-demo-arrow {
+  align-self: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--mkt-paypal);
+}
+
+.mkt-secondary-seo {
+  border-color: #ddd6fe;
+  background: linear-gradient(180deg, #faf5ff 0%, #fff 55%);
+}
+
+.mkt-paysync-hero code,
+.mkt-panel code {
+  font-size: 0.92em;
+  font-weight: 700;
+  background: #ecfeff;
+  color: #0f766e;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+}
