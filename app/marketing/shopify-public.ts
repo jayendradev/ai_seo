@@ -6,6 +6,8 @@ export const DEFAULT_APP_STORE_URL =
 
 export const HERO_BANNER_PATH = "/seoi-hero-banner.jpg";
 
+export const PAYSYNC_BANNER_PATH = "/paysync-hero-banner.jpg";
+
 export function marketingMeta(input: {
   title: string;
   description: string;

@@ -51,3 +51,4 @@ test-image.png
 test-openai-*.mjs
 prisma/dev.db
 .env.bak*
+tmp/

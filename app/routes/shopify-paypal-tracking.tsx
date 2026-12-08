@@ -1,19 +1,26 @@
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
 import { MarketingShell } from "../marketing/MarketingShell";
-import { marketingMeta } from "../marketing/shopify-public";
+import {
+  marketingMeta,
+  PAYSYNC_BANNER_PATH,
+} from "../marketing/shopify-public";
 import { loadMarketingInstall } from "../marketing/shopify-public.server";
 
 const PAGE_TITLE =
   "PayPal Shopify Integration | Auto-Sync Fulfillment Tracking – SEOi PaySync";
 const PAGE_DESCRIPTION =
   "Automatically sync Shopify fulfillment tracking to PayPal and reduce manual order updates. PaySync does not process payments. Free plan available.";
+const PAGE_IMAGE_ALT =
+  "PaySync syncs Shopify fulfillment tracking numbers to PayPal automatically";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     path: "/shopify-paypal-tracking",
+    image: PAYSYNC_BANNER_PATH,
+    imageAlt: PAGE_IMAGE_ALT,
   });
 
 export const loader = async ({ request }: LoaderFunctionArgs) =>
@@ -31,12 +38,19 @@ export default function PaypalTrackingPage() {
         name: PAGE_TITLE,
         url: `${origin}/shopify-paypal-tracking`,
         description: PAGE_DESCRIPTION,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${origin}${PAYSYNC_BANNER_PATH}`,
+          width: 1600,
+          height: 900,
+        },
         isPartOf: { "@type": "WebSite", name: "SEOi", url: origin },
         about: {
           "@type": "SoftwareApplication",
           name: "SEOi PaySync",
           applicationCategory: "BusinessApplication",
           operatingSystem: "Shopify",
+          image: `${origin}${PAYSYNC_BANNER_PATH}`,
           offers: {
             "@type": "Offer",
             price: "0",
@@ -88,6 +102,16 @@ export default function PaypalTrackingPage() {
       />
 
       <header className="mkt-hero mkt-paysync-hero">
+        <figure className="mkt-hero-visual mkt-paysync-visual">
+          <img
+            src={PAYSYNC_BANNER_PATH}
+            width={1600}
+            height={900}
+            alt={PAGE_IMAGE_ALT}
+            decoding="async"
+            fetchPriority="high"
+          />
+        </figure>
         <p className="mkt-kicker mkt-kicker-paypal">PaySync · PayPal Shopify integration</p>
         <h1>
           Automatically sync Shopify fulfillment tracking to PayPal and reduce
