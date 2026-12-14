@@ -8,11 +8,11 @@ import {
 import { loadMarketingInstall } from "../../marketing/shopify-public.server";
 
 const HOME_TITLE =
-  "Shopify SEO App & PayPal Sync | SEOi – AI Product Optimization";
+  "SEOi — AI Product SEO, Images & PaySync for Shopify";
 const HOME_DESCRIPTION =
-  "SEOi is a Shopify SEO app for AI product titles, descriptions, and ALT text, plus PayPal tracking sync with Shopify orders. Free plan available.";
+  "Improve Shopify SEO with AI descriptions, ALT text & SEO scans. PaySync syncs PayPal & Razorpay tracking after fulfillment. Free plan.";
 const HOME_IMAGE_ALT =
-  "SEOi Shopify app dashboard showing AI product SEO optimization and PayPal order synchronization.";
+  "SEOi Shopify app for AI product SEO, AI images, and PayPal tracking sync.";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
@@ -41,7 +41,7 @@ export default function Home() {
         url: origin,
         logo: `${origin}${HERO_BANNER_PATH}`,
         description:
-          "SEOi is a Shopify software brand for AI product SEO and PayPal order tracking sync.",
+          "SEOi is a Shopify software brand for AI product SEO, AI images, and PayPal tracking sync.",
         sameAs: ["https://jayendra.online/", appStoreUrl],
         contactPoint: {
           "@type": "ContactPoint",
@@ -136,13 +136,13 @@ export default function Home() {
         </figure>
         <div className="mkt-draft-cta">
           <h1 className="mkt-home-h1">
-            All-in-One Shopify App for{" "}
-            <span className="mkt-accent-seo">Product SEO</span> &amp;{" "}
-            <span className="mkt-accent-paypal">PayPal Sync</span>
+            AI product SEO,{" "}
+            <span className="mkt-accent-seo">AI images</span> &amp;{" "}
+            <span className="mkt-accent-paypal">PayPal tracking sync</span>
           </h1>
           <p className="mkt-lead mkt-home-lead">
-            AI product titles, descriptions, and image ALT text—plus PayPal
-            tracking sync with Shopify orders. One install. Free plan available.
+            Optimize product SEO, generate AI images, and sync PayPal tracking
+            in one Shopify app. Free plan available.
           </p>
           <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
             Install on Shopify → Free plan
@@ -163,14 +163,14 @@ export default function Home() {
         <ul className="mkt-internal-links">
           <li>
             <a href="/shopify-seo">Shopify SEO app</a> — AI titles, descriptions,
-            and bulk image ALT text
+            ALT text, and AI product images
           </li>
           {showPaySync ? (
             <li>
               <a href="/shopify-paypal-tracking">
                 PayPal Shopify integration
               </a>{" "}
-              — sync fulfillment tracking to PayPal with PaySync
+              — PaySync: tag orders and sync fulfillment tracking to PayPal
             </li>
           ) : null}
           <li>
@@ -257,8 +257,8 @@ export default function Home() {
             (Free plan) — or search <code>jayendra.online</code>
           </li>
           <li>
-            <strong>Use it</strong> on your real store (SEO, ALT text, or
-            PaySync)
+            <strong>Use it</strong> on your real store (SEO, ALT text, AI
+            images, or PaySync)
           </li>
           <li>
             <strong>Review</strong> the app honestly on the App Store if you’re

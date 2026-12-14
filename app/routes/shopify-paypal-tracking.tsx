@@ -8,11 +8,11 @@ import {
 import { loadMarketingInstall } from "../marketing/shopify-public.server";
 
 const PAGE_TITLE =
-  "PayPal Shopify Integration | Auto-Sync Fulfillment Tracking – SEOi PaySync";
+  "PayPal Tracking Sync for Shopify | SEOi PaySync";
 const PAGE_DESCRIPTION =
-  "Automatically sync Shopify fulfillment tracking to PayPal and reduce manual order updates. PaySync does not process payments. Free plan available.";
+  "Sync Shopify fulfillment tracking to PayPal with PaySync. Tag PayPal, Razorpay & COD orders. Does not process payments. Free plan available.";
 const PAGE_IMAGE_ALT =
-  "PaySync syncs Shopify fulfillment tracking numbers to PayPal automatically";
+  "PaySync: Shopify fulfillment tracking syncs to PayPal automatically";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
@@ -112,15 +112,15 @@ export default function PaypalTrackingPage() {
             fetchPriority="high"
           />
         </figure>
-        <p className="mkt-kicker mkt-kicker-paypal">PaySync · PayPal Shopify integration</p>
+        <p className="mkt-kicker mkt-kicker-paypal">PaySync · PayPal tracking sync</p>
         <h1>
-          Automatically sync Shopify fulfillment tracking to PayPal and reduce
-          manual order updates
+          Sync Shopify fulfillment tracking to PayPal — less manual updating
         </h1>
         <p className="mkt-lead">
-          Stop copying tracking numbers into PayPal by hand. When you fulfill in
-          Shopify, PaySync can send the tracking to PayPal for you. It does{" "}
-          <strong>not</strong> process payments or move money.
+          Tag PayPal, Razorpay &amp; COD orders, then sync tracking when you
+          fulfill in Shopify. Same SEOi app as AI product SEO and AI images. It
+          does <strong>not</strong> process payments or move money. Free plan
+          available.
         </p>
         <div className="mkt-actions">
           <a
@@ -238,11 +238,11 @@ export default function PaypalTrackingPage() {
 
           <section className="mkt-panel mkt-secondary-seo" id="also-seo">
             <p className="mkt-note">Also in the same app</p>
-            <h2>AI product SEO (separate feature)</h2>
+            <h2>AI product SEO &amp; AI images (same app)</h2>
             <p className="mkt-lead" style={{ marginBottom: "0.85rem" }}>
               PaySync is the focus here. In the same SEOi install you can also
-              use AI titles, descriptions, and bulk ALT text — when you need
-              them. No second app.
+              use AI titles, descriptions, bulk ALT text, and AI product image
+              generation — when you need them. No second app.
             </p>
             <a className="mkt-text-link" href="/shopify-seo">
               Explore the Shopify SEO app features →

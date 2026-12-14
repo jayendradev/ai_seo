@@ -75,8 +75,8 @@ export function MarketingShell({
             </h2>
             <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
               {path === "/shopify-paypal-tracking"
-                ? "Automatically sync Shopify fulfillment tracking to PayPal and reduce manual order updates. Free plan available — no coding required."
-                : "One Shopify app for AI product SEO and PayPal tracking sync. Free plan available — no coding required."}
+                ? "Sync Shopify fulfillment tracking to PayPal with PaySync. Free plan available — no coding required."
+                : "AI product SEO, AI images, and PayPal tracking sync in one Shopify app. Free plan available — no coding required."}
             </p>
             <p className="mkt-hint" style={{ marginBottom: "0.85rem" }}>
               Find it in the App Store by searching{" "}
