@@ -1,0 +1,49 @@
+cd ~/shopify-apps/ai_seo
+git add app/marketing/MarketingShell.tsx app/marketing/marketing.css
+git commit -m "Brand marketing nav as jayendra.online for App Store discoverability"
+git push
+
+# droplet
+cd ~/ai_seo && git pull && npm run build && pm2 restart shopify-app-ai_seo
+
+
+
+cd ~/ai_seo
+
+# 1) Restart everything first (fix 502)
+pm2 restart all
+pm2 status
+sudo systemctl reload nginx
+
+# 2) Confirm app is listening
+curl -sI http://127.0.0.1:3001 | head -5
+
+
+
+cd ~/ai_seo
+git pull origin main
+npm ci
+npm run build
+pm2 restart shopify-app-ai_seo seoi-paysync-worker
+pm2 status
+curl -sI http://127.0.0.1:3001 | head -5
+ls -la public/paysync-hero-banner.jpg
+
+
+git pull origin main
+npm ci
+npm run build
+# 2) Start both apps (empty PM2 → use start, not restart)
+pm2 start ecosystem.config.cjs
+# 3) Save so they survive reboot
+pm2 save
+pm2 status
+# 4) Check app
+curl -sI http://127.0.0.1:3001 | head -5
+
+
+
+
+which node
+SEOI_NODE=$(which node) pm2 start ecosystem.config.cjs
+pm2 save

@@ -15,9 +15,9 @@ const SEO_TOOLS = [
   {
     title: "Product Optimization",
     description:
-      "Write AI product SEO & descriptions, titles, and on-page SEO fields.",
+      "Write AI product SEO & descriptions, titles, and on-page SEO fields. Open a product to Create AI Image and attach it in one click.",
     href: "/app/products",
-    cta: "Write & Optimise Products",
+    cta: "Write & Optimise Products · Create AI Image",
   },
   {
     title: "AI SEO Suite",
