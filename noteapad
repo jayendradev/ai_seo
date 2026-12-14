@@ -47,3 +47,25 @@ curl -sI http://127.0.0.1:3001 | head -5
 which node
 SEOI_NODE=$(which node) pm2 start ecosystem.config.cjs
 pm2 save
+
+
+cd ~/ai_seo
+git pull origin main
+npm run build
+pm2 restart shopify-app-ai_seo seoi-paysync-worker
+pm2 status
+
+cd ~/support_aiseo
+pm2 restart legal-api
+# or if missing:
+# pm2 start server/index.js --name legal-api
+pm2 save
+
+
+
+cd /home/jayendra/shopify-apps/ai_seo && git status -sb && git add public/seoi-growth-dashboard.jpg app/marketing/shopify-public.ts app/marketing/MarketingShell.tsx app/marketing/marketing.css app/routes/_index/route.tsx && git status -sb && git commit --trailer "Co-authored-by: Grok Build <cursoragent@cursor.com>" -m "$(cat <<'EOF'
+Restyle seoi.in homepage to match growth dashboard mockup.
+
+SEOi-branded nav, dual SEO/PaySync feature cards, and the new hero visual.
+EOF
+)" && git push origin main
