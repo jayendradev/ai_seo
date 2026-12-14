@@ -51,18 +51,23 @@ export default function HomeHub() {
   return (
     <s-page heading="Home">
       <s-section>
+        <p className="seoi-hub-intro">
+          All-in-One Shopify App — AI SEO, Product Images, Inventory and Payment
+          Sync.
+        </p>
         <div className={`seoi-hub-grid${showPaySync ? "" : " seoi-hub-grid--seo-only"}`}>
           <article className="seoi-hub-card seoi-hub-card--seo">
             <div className="seoi-hub-card__badge">AI SEO</div>
             <h2>AI SEO &amp; Image Optimization</h2>
             <p>
-              Image SEO, product tools, AI SEO Suite, stock, and inventory — all in
-              one workspace.
+              Improve product visibility, create better content and optimize
+              product images with AI.
             </p>
             <ul className="seoi-hub-card__list">
               <li>Bulk AI ALT text for product images</li>
-              <li>Image SEO scan &amp; AI alt text</li>
-              <li>Product descriptions &amp; AI SEO fields</li>
+              <li>Image SEO scan &amp; AI ALT text</li>
+              <li>Product titles &amp; descriptions with AI</li>
+              <li>Create AI Image on each product page</li>
               <li>AI SEO Suite (IndexNow, sitemap, schema…)</li>
               <li>Stock alerts &amp; new products</li>
             </ul>
@@ -76,17 +81,17 @@ export default function HomeHub() {
                 hrefPathname="/app/seo-optimize"
                 variant="button"
               >
-                AI SEO &amp; Image Optimization
+                AI SEO &amp; Image Optimization →
               </EmbeddedNavLink>
             </div>
           </article>
 
           {showPaySync ? (
           <article className="seoi-hub-card seoi-hub-card--sync">
-            <div className="seoi-hub-card__badge">Payments</div>
+            <div className="seoi-hub-card__badge">PAYMENTS</div>
             <h2>PayPal and Razorpay Sync</h2>
             <p>
-              Sync tracking numbers to PayPal and related payment providers,
+              Sync tracking numbers to PayPal and other payment providers,
               review the queue, and map orders that need a provider ID.
             </p>
             <ul className="seoi-hub-card__list">
@@ -102,7 +107,7 @@ export default function HomeHub() {
             </div>
             <div className="seoi-hub-card__actions">
               <EmbeddedNavLink hrefPathname="/app/paysync" variant="button">
-                PayPal and Razorpay Sync
+                PayPal and Razorpay Sync →
               </EmbeddedNavLink>
             </div>
           </article>

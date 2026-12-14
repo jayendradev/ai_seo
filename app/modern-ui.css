@@ -1256,6 +1256,14 @@ body {
   }
 }
 
+.seoi-hub-intro {
+  margin: 0 0 16px;
+  color: var(--seoi-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
 .seoi-hub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
