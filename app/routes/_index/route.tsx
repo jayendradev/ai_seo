@@ -2,7 +2,7 @@ import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { useLoaderData } from "react-router";
 import { MarketingShell } from "../../marketing/MarketingShell";
 import {
-  HERO_BANNER_PATH,
+  GROWTH_DASHBOARD_PATH,
   marketingMeta,
 } from "../../marketing/shopify-public";
 import { loadMarketingInstall } from "../../marketing/shopify-public.server";
@@ -12,14 +12,14 @@ const HOME_TITLE =
 const HOME_DESCRIPTION =
   "Improve Shopify SEO with AI descriptions, ALT text & SEO scans. PaySync syncs PayPal & Razorpay tracking after fulfillment. Free plan.";
 const HOME_IMAGE_ALT =
-  "SEOi Shopify app for AI product SEO, AI images, and PayPal tracking sync.";
+  "SEOi all-in-one Shopify app for AI SEO, AI images, and PayPal tracking sync";
 
 export const meta: MetaFunction = () =>
   marketingMeta({
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     path: "/",
-    image: HERO_BANNER_PATH,
+    image: GROWTH_DASHBOARD_PATH,
     imageAlt: HOME_IMAGE_ALT,
   });
 
@@ -39,7 +39,7 @@ export default function Home() {
         name: "SEOi",
         legalName: "jayendra.online",
         url: origin,
-        logo: `${origin}${HERO_BANNER_PATH}`,
+        logo: `${origin}${GROWTH_DASHBOARD_PATH}`,
         description:
           "SEOi is a Shopify software brand for AI product SEO, AI images, and PayPal tracking sync.",
         sameAs: ["https://jayendra.online/", appStoreUrl],
@@ -68,7 +68,7 @@ export default function Home() {
         about: { "@id": `${origin}/#app` },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${origin}${HERO_BANNER_PATH}`,
+          url: `${origin}${GROWTH_DASHBOARD_PATH}`,
           description: HOME_IMAGE_ALT,
         },
         inLanguage: "en",
@@ -82,7 +82,7 @@ export default function Home() {
         applicationSubCategory: "Shopify SEO App",
         operatingSystem: "Web, Shopify",
         url: origin,
-        image: `${origin}${HERO_BANNER_PATH}`,
+        image: `${origin}${GROWTH_DASHBOARD_PATH}`,
         description: HOME_DESCRIPTION,
         downloadUrl: appStoreUrl,
         installUrl: appStoreUrl,
@@ -122,75 +122,91 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Draft composition: banner is the designed landing visual */}
-      <header className="mkt-draft">
-        <figure className="mkt-draft-visual">
+      <header className="mkt-growth">
+        <p className="mkt-growth-kicker">Shopify App · Free plan available</p>
+        <h1 className="mkt-growth-h1">
+          All-in-One Shopify App to{" "}
+          <span className="mkt-growth-accent">Grow Your Store</span>
+        </h1>
+        <p className="mkt-growth-lead">
+          AI SEO, Product Images, Inventory and Payment Sync — in one easy app.
+        </p>
+
+        <div className={`mkt-growth-cards${showPaySync ? "" : " mkt-growth-cards--solo"}`}>
+          <article className="mkt-growth-card mkt-growth-card-seo">
+            <p className="mkt-growth-tag mkt-growth-tag-seo">AI SEO</p>
+            <h2>AI SEO &amp; Image Optimization</h2>
+            <p>
+              Improve product visibility, create better content and optimize
+              product images with AI.
+            </p>
+            <ul>
+              <li>Bulk AI ALT text for product images</li>
+              <li>Image SEO scan &amp; AI ALT text</li>
+              <li>Product titles &amp; descriptions with AI</li>
+              <li>Create AI Image on each product page</li>
+              <li>AI SEO Suite (IndexNow, sitemap, schema…)</li>
+              <li>Stock alerts &amp; new products</li>
+            </ul>
+            <p className="mkt-growth-status">34 images scanned · free plan</p>
+            <a className="mkt-growth-btn mkt-growth-btn-seo" href="/shopify-seo">
+              AI SEO &amp; Image Optimization →
+            </a>
+          </article>
+
+          {showPaySync ? (
+            <article className="mkt-growth-card mkt-growth-card-pay">
+              <p className="mkt-growth-tag mkt-growth-tag-pay">PAYMENTS</p>
+              <h2>PayPal and Razorpay Sync</h2>
+              <p>
+                Sync tracking numbers to PayPal and other payment providers,
+                review the queue, and map orders that need a provider ID.
+              </p>
+              <ul>
+                <li>PayPal tracking sync</li>
+                <li>Order &amp; fulfillment queue</li>
+                <li>Manual PayPal / provider mapping</li>
+                <li>Historical order import</li>
+              </ul>
+              <p className="mkt-growth-status mkt-growth-status-ok">
+                PayPal connected · does not process payments
+              </p>
+              <a
+                className="mkt-growth-btn mkt-growth-btn-pay"
+                href="/shopify-paypal-tracking"
+              >
+                PayPal and Razorpay Sync →
+              </a>
+            </article>
+          ) : null}
+        </div>
+
+        <figure className="mkt-growth-visual">
           <img
-            src={HERO_BANNER_PATH}
-            width={1600}
-            height={900}
+            src={GROWTH_DASHBOARD_PATH}
+            width={1024}
+            height={576}
             alt={HOME_IMAGE_ALT}
             decoding="async"
             fetchPriority="high"
           />
         </figure>
-        <div className="mkt-draft-cta">
-          <h1 className="mkt-home-h1">
-            AI product SEO,{" "}
-            <span className="mkt-accent-seo">AI images</span> &amp;{" "}
-            <span className="mkt-accent-paypal">PayPal tracking sync</span>
-          </h1>
-          <p className="mkt-lead mkt-home-lead">
-            Optimize product SEO, generate AI images, and sync PayPal tracking
-            in one Shopify app. Free plan available.
-          </p>
-          <a className="mkt-btn mkt-btn-shopify" href={appStoreUrl}>
+
+        <div className="mkt-growth-cta">
+          <a
+            className="mkt-btn mkt-btn-shopify"
+            href={appStoreUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             Install on Shopify → Free plan
           </a>
           <p className="mkt-fine">
-            Free plan available · Quick setup · No coding
+            Search App Store for <code>jayendra.online</code> · Quick setup · No
+            coding
           </p>
         </div>
       </header>
-
-      <section className="mkt-panel mkt-explore" id="explore">
-        <p className="mkt-note">Explore SEOi</p>
-        <h2>Shopify SEO app pages &amp; PayPal integration</h2>
-        <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-          Technical SEO tags are only the foundation. Use these pages for clear
-          search intent, then install from the App Store.
-        </p>
-        <ul className="mkt-internal-links">
-          <li>
-            <a href="/shopify-seo">Shopify SEO app</a> — AI titles, descriptions,
-            ALT text, and AI product images
-          </li>
-          {showPaySync ? (
-            <li>
-              <a href="/shopify-paypal-tracking">
-                PayPal Shopify integration
-              </a>{" "}
-              — PaySync: tag orders and sync fulfillment tracking to PayPal
-            </li>
-          ) : null}
-          <li>
-            <a href="https://jayendra.online/" target="_blank" rel="noreferrer">
-              About SEOi / developer
-            </a>{" "}
-            — brand &amp; contact at jayendra.online
-          </li>
-          <li>
-            <a
-              href="https://support.seoi.in/support"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SEOi contact &amp; support
-            </a>{" "}
-            — help for merchants
-          </li>
-        </ul>
-      </section>
 
       <section className="mkt-panel mkt-find-install" id="find-install">
         <p className="mkt-note">Shopify App Store</p>
@@ -232,51 +248,17 @@ export default function Home() {
             Already installed? Open app
           </a>
         </div>
-        <p className="mkt-hint" style={{ marginTop: "0.85rem" }}>
-          Tip: avoid searching only “SEOi” or “SEO” — Shopify returns thousands
-          of unrelated SEO apps.
-        </p>
       </section>
 
       <section className="mkt-panel mkt-developer" id="developer">
         <p className="mkt-note">Developer &amp; support</p>
-        <h2>Built by jayendra.online — install, review &amp; get free credits</h2>
+        <h2>Built by jayendra.online</h2>
         <p className="mkt-lead" style={{ marginBottom: "1rem" }}>
-          Real store owners: install <strong>AI SEO &amp; PaySync</strong>, try
-          it on your live shop, leave an <strong>honest App Store review</strong>{" "}
-          if it helped, then contact the developer for{" "}
-          <strong>free bonus AI credits</strong>. Credits are for genuine
-          merchant stores after a short check — not for throwaway test shops.
+          Install <strong>AI SEO &amp; PaySync</strong>, try it on your live
+          shop, leave an honest App Store review if it helped, then contact the
+          developer for free bonus AI credits (real stores only).
         </p>
-        <ol className="mkt-steps">
-          <li>
-            <strong>Install</strong> from the{" "}
-            <a href={appStoreUrl} target="_blank" rel="noreferrer">
-              Shopify App Store
-            </a>{" "}
-            (Free plan) — or search <code>jayendra.online</code>
-          </li>
-          <li>
-            <strong>Use it</strong> on your real store (SEO, ALT text, AI
-            images, or PaySync)
-          </li>
-          <li>
-            <strong>Review</strong> the app honestly on the App Store if you’re
-            happy with the results
-          </li>
-          <li>
-            <strong>Contact</strong>{" "}
-            <a
-              href="https://jayendra.online/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              jayendra.online
-            </a>{" "}
-            with your <code>.myshopify.com</code> domain to claim free credits
-          </li>
-        </ol>
-        <div className="mkt-actions" style={{ marginTop: "1rem" }}>
+        <div className="mkt-actions">
           <a
             className="mkt-btn mkt-btn-shopify"
             href={appStoreUrl}
@@ -302,11 +284,6 @@ export default function Home() {
             Open support
           </a>
         </div>
-        <p className="mkt-hint" style={{ marginTop: "0.85rem" }}>
-          Reviews should always be honest and optional. Free credits are offered
-          to verified real store owners who install and use the app — not as
-          payment for a rating.
-        </p>
       </section>
     </MarketingShell>
   );

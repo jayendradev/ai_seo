@@ -33,23 +33,24 @@ export function MarketingShell({
       />
       <nav className="mkt-nav">
         <a className="mkt-brand" href="/">
-          <span className="mkt-brand-mark" aria-hidden="true">
-            J
+          <span className="mkt-brand-mark mkt-brand-mark-seoi" aria-hidden="true">
+            S
           </span>
-          jayendra.online
+          {homeLayout ? "SEOi" : "jayendra.online"}
         </a>
         <div className="mkt-links">
           <a
             className={path === "/shopify-seo" ? "active" : ""}
             href="/shopify-seo"
           >
-            Shopify SEO app
+            AI SEO
           </a>
+          <a href="/shopify-seo#install">AI Images</a>
           <a
             className={path === "/shopify-paypal-tracking" ? "active" : ""}
             href="/shopify-paypal-tracking"
           >
-            PayPal Shopify integration
+            PayPal Sync
           </a>
           <a href="https://support.seoi.in/support">Contact</a>
           <a className="mkt-pill" href={appStoreUrl} target="_blank" rel="noreferrer">

@@ -8,6 +8,8 @@ export const HERO_BANNER_PATH = "/seoi-hero-banner.jpg";
 
 export const PAYSYNC_BANNER_PATH = "/paysync-hero-banner.jpg";
 
+export const GROWTH_DASHBOARD_PATH = "/seoi-growth-dashboard.jpg";
+
 export function marketingMeta(input: {
   title: string;
   description: string;
