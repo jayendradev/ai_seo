@@ -9,6 +9,7 @@ import { useAppBridge } from "@shopify/app-bridge-react";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { withEmbeddedSearch, withOrdersFilter } from "../embedded-nav";
+import { EmbeddedNavLink } from "../embedded-nav-link";
 import { orderSyncRepository } from "../repositories";
 import {
   formatDateTime,
@@ -42,7 +43,16 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     accessBlocker = await getOrdersAccessBlocker(admin);
   }
 
-  return { orders: result.items, total: result.total, accessBlocker };
+  return {
+    orders: result.items,
+    total: result.total,
+    accessBlocker,
+    activeFilter: {
+      provider: provider ?? null,
+      failuresOnly,
+      needsMappingOnly,
+    },
+  };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -78,13 +88,27 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { error: "Unknown intent" };
 };
 
+function filterClass(
+  active: boolean,
+): string {
+  return active
+    ? "seoi-orders-filter seoi-orders-filter--active"
+    : "seoi-orders-filter";
+}
+
 export default function OrdersPage() {
   const { search } = useLocation();
-  const { orders, total, accessBlocker } = useLoaderData<typeof loader>();
+  const { orders, total, accessBlocker, activeFilter } =
+    useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
   const shopify = useAppBridge();
   const [mappingOrderId, setMappingOrderId] = useState<string | null>(null);
   const [paypalOrderId, setPaypalOrderId] = useState("");
+
+  const isAll =
+    !activeFilter.provider &&
+    !activeFilter.failuresOnly &&
+    !activeFilter.needsMappingOnly;
 
   const submitMap = (orderId: string) => {
     fetcher.submit(
@@ -97,168 +121,210 @@ export default function OrdersPage() {
 
   return (
     <s-page heading="Orders">
-      <s-section heading="Filters">
-        <s-stack direction="inline" gap="base">
-          <s-link href={withOrdersFilter(search)}>All</s-link>
-          <s-link href={withOrdersFilter(search, { provider: "paypal" })}>
-            PayPal
-          </s-link>
-          <s-link href={withOrdersFilter(search, { provider: "cod" })}>
-            COD / Cash
-          </s-link>
-          <s-link href={withOrdersFilter(search, { provider: "razorpay" })}>
-            Razorpay
-          </s-link>
-          <s-link
-            href={withOrdersFilter(search, { needsMappingOnly: "true" })}
-          >
-            Needs mapping
-          </s-link>
-          <s-link href={withOrdersFilter(search, { failuresOnly: "true" })}>
-            Failures only
-          </s-link>
-        </s-stack>
-      </s-section>
+      <div className="seoi-orders-page">
+        <section className="seoi-orders-card">
+          <div className="seoi-hub-card__badge">Filters</div>
+          <h2 className="seoi-orders-card__title">Filter orders</h2>
+          <p className="seoi-orders-card__copy">
+            Narrow by payment provider, mapping needs, or sync failures.
+          </p>
+          <div className="seoi-orders-filters">
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search)}
+              variant="secondary"
+              className={filterClass(isAll)}
+            >
+              All
+            </EmbeddedNavLink>
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search, { provider: "paypal" })}
+              variant="secondary"
+              className={filterClass(activeFilter.provider === "paypal")}
+            >
+              PayPal
+            </EmbeddedNavLink>
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search, { provider: "cod" })}
+              variant="secondary"
+              className={filterClass(activeFilter.provider === "cod")}
+            >
+              COD / Cash
+            </EmbeddedNavLink>
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search, { provider: "razorpay" })}
+              variant="secondary"
+              className={filterClass(activeFilter.provider === "razorpay")}
+            >
+              Razorpay
+            </EmbeddedNavLink>
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search, {
+                needsMappingOnly: "true",
+              })}
+              variant="secondary"
+              className={filterClass(activeFilter.needsMappingOnly)}
+            >
+              Needs mapping
+            </EmbeddedNavLink>
+            <EmbeddedNavLink
+              hrefPathname={withOrdersFilter(search, { failuresOnly: "true" })}
+              variant="secondary"
+              className={filterClass(activeFilter.failuresOnly)}
+            >
+              Failures only
+            </EmbeddedNavLink>
+          </div>
+        </section>
 
-      <s-section heading={`Order list (${total} orders)`}>
-        {accessBlocker ? (
-          <s-box padding="base">
-            <s-banner tone="critical">{accessBlocker}</s-banner>
-          </s-box>
-        ) : null}
-        {total === 0 && !accessBlocker ? (
-          <s-box padding="base">
-            <s-paragraph>
+        <section className="seoi-orders-card">
+          <div className="seoi-hub-card__badge">Orders</div>
+          <h2 className="seoi-orders-card__title">
+            Order list ({total} {total === 1 ? "order" : "orders"})
+          </h2>
+          <p className="seoi-orders-card__copy">
+            Track payment provider tags, fulfillment tracking, and PayPal sync
+            status. PaySync does not process payments.
+          </p>
+
+          {accessBlocker ? (
+            <s-box padding="base">
+              <s-banner tone="critical">{accessBlocker}</s-banner>
+            </s-box>
+          ) : null}
+          {total === 0 && !accessBlocker ? (
+            <div className="seoi-orders-empty">
               No orders in this list yet. Open{" "}
-              <s-link href={withEmbeddedSearch("/app/paysync", search)}>
-                PaySync Overview
-              </s-link>{" "}
-              and run <strong>Process old orders</strong> (Redis +{" "}
+              <EmbeddedNavLink hrefPathname="/app/paysync" variant="secondary">
+                Overview
+              </EmbeddedNavLink>{" "}
+              and run <strong>Process old orders →</strong> (Redis +{" "}
               <code>npm run worker</code> must be running).
-            </s-paragraph>
-          </s-box>
-        ) : null}
-        {total === 0 && accessBlocker ? (
-          <s-box padding="base">
-            <s-paragraph>
+            </div>
+          ) : null}
+          {total === 0 && accessBlocker ? (
+            <div className="seoi-orders-empty">
               Order list stays empty until Shopify approves Protected Customer
               Data for this app. Worker/Redis cannot fix that.
-            </s-paragraph>
-          </s-box>
-        ) : null}
-        <s-table>
-          <s-table-header-row>
-            <s-table-header>Order</s-table-header>
-            <s-table-header>Item name</s-table-header>
-            <s-table-header>Customer</s-table-header>
-            <s-table-header>Order date</s-table-header>
-            <s-table-header>Provider</s-table-header>
-            <s-table-header>PayPal / Razorpay ID</s-table-header>
-            <s-table-header>Payment</s-table-header>
-            <s-table-header>Fulfillment</s-table-header>
-            <s-table-header>Tracking</s-table-header>
-            <s-table-header>Sync</s-table-header>
-            <s-table-header>Sync date</s-table-header>
-            <s-table-header>Actions</s-table-header>
-          </s-table-header-row>
-          <s-table-body>
-            {orders.map((order) => (
-              <s-table-row key={order.id}>
-                <s-table-cell>{order.shopifyOrderName}</s-table-cell>
-                <s-table-cell>
-                  {order.itemsSummary ? order.itemsSummary : "—"}
-                </s-table-cell>
-                <s-table-cell>
-                  {order.customerName ? order.customerName : "—"}
-                </s-table-cell>
-                <s-table-cell>
-                  {formatDateTime(order.shopifyCreatedAt ?? order.createdAt)}
-                </s-table-cell>
-                <s-table-cell>
-                  {formatProvider(order.paymentProvider)}
-                </s-table-cell>
-                <s-table-cell>
-                  {order.providerOrderId ? order.providerOrderId : "—"}
-                </s-table-cell>
-                <s-table-cell>
-                  {formatPaymentStatus(order.paymentStatus)}
-                </s-table-cell>
-                <s-table-cell>{order.fulfillmentStatus}</s-table-cell>
-                <s-table-cell>{order.trackingStatus}</s-table-cell>
-                <s-table-cell>
-                  {formatSyncStatus(order.syncStatus)}
-                </s-table-cell>
-                <s-table-cell>
-                  {formatDateTime(order.lastSyncedAt ?? order.updatedAt)}
-                </s-table-cell>
-                <s-table-cell>
-                  <s-stack direction="inline" gap="base">
-                    {order.syncStatus === "needs_mapping" && (
-                      <s-button
-                        variant="tertiary"
-                       
-                       
-                        onClick={() => setMappingOrderId(order.id)}
-                      >
-                        Map PayPal order
-                      </s-button>
-                    )}
-                    {["failed", "failed_permanent", "retrying"].includes(
-                      order.syncStatus,
-                    ) && (
-                      <fetcher.Form method="POST">
-                        <input type="hidden" name="intent" value="retry" />
-                        <input type="hidden" name="orderId" value={order.id} />
-                        <s-button
-                          type="submit"
-                          variant="tertiary"
-                         
-                         
-                        >
-                          Retry sync
-                        </s-button>
-                      </fetcher.Form>
-                    )}
-                  </s-stack>
-                </s-table-cell>
-              </s-table-row>
-            ))}
-          </s-table-body>
-        </s-table>
-      </s-section>
+            </div>
+          ) : null}
 
-      {mappingOrderId && (
-        <s-section heading="Map PayPal order">
-          <s-paragraph>
-            PayPal order mapping is required before we can send this shipment.
-            Paste the PayPal Order ID from your PayPal dashboard.
-          </s-paragraph>
-          <s-text-field
-            label="PayPal Order ID"
-            value={paypalOrderId}
-            onChange={(e: Event) =>
-              setPaypalOrderId((e.target as HTMLInputElement).value)
-            }
-          />
-          <s-stack direction="inline" gap="base">
-            <s-button
-             
-             
-              onClick={() => submitMap(mappingOrderId)}
-            >
-              Save mapping
-            </s-button>
-            <s-button
-              variant="tertiary"
-             
-             
-              onClick={() => setMappingOrderId(null)}
-            >
-              Cancel
-            </s-button>
-          </s-stack>
-        </s-section>
-      )}
+          {total > 0 ? (
+            <div className="seoi-orders-table-wrap">
+              <s-table>
+                <s-table-header-row>
+                  <s-table-header>Order</s-table-header>
+                  <s-table-header>Item name</s-table-header>
+                  <s-table-header>Customer</s-table-header>
+                  <s-table-header>Order date</s-table-header>
+                  <s-table-header>Provider</s-table-header>
+                  <s-table-header>PayPal / Razorpay ID</s-table-header>
+                  <s-table-header>Payment</s-table-header>
+                  <s-table-header>Fulfillment</s-table-header>
+                  <s-table-header>Tracking</s-table-header>
+                  <s-table-header>Sync</s-table-header>
+                  <s-table-header>Sync date</s-table-header>
+                  <s-table-header>Actions</s-table-header>
+                </s-table-header-row>
+                <s-table-body>
+                  {orders.map((order) => (
+                    <s-table-row key={order.id}>
+                      <s-table-cell>{order.shopifyOrderName}</s-table-cell>
+                      <s-table-cell>
+                        {order.itemsSummary ? order.itemsSummary : "—"}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {order.customerName ? order.customerName : "—"}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {formatDateTime(
+                          order.shopifyCreatedAt ?? order.createdAt,
+                        )}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {formatProvider(order.paymentProvider)}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {order.providerOrderId ? order.providerOrderId : "—"}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {formatPaymentStatus(order.paymentStatus)}
+                      </s-table-cell>
+                      <s-table-cell>{order.fulfillmentStatus}</s-table-cell>
+                      <s-table-cell>{order.trackingStatus}</s-table-cell>
+                      <s-table-cell>
+                        {formatSyncStatus(order.syncStatus)}
+                      </s-table-cell>
+                      <s-table-cell>
+                        {formatDateTime(order.lastSyncedAt ?? order.updatedAt)}
+                      </s-table-cell>
+                      <s-table-cell>
+                        <s-stack direction="inline" gap="base">
+                          {order.syncStatus === "needs_mapping" && (
+                            <s-button
+                              variant="tertiary"
+                              onClick={() => setMappingOrderId(order.id)}
+                            >
+                              Map PayPal order
+                            </s-button>
+                          )}
+                          {["failed", "failed_permanent", "retrying"].includes(
+                            order.syncStatus,
+                          ) && (
+                            <fetcher.Form method="POST">
+                              <input
+                                type="hidden"
+                                name="intent"
+                                value="retry"
+                              />
+                              <input
+                                type="hidden"
+                                name="orderId"
+                                value={order.id}
+                              />
+                              <s-button type="submit" variant="tertiary">
+                                Retry sync
+                              </s-button>
+                            </fetcher.Form>
+                          )}
+                        </s-stack>
+                      </s-table-cell>
+                    </s-table-row>
+                  ))}
+                </s-table-body>
+              </s-table>
+            </div>
+          ) : null}
+        </section>
+
+        {mappingOrderId && (
+          <section className="seoi-orders-card">
+            <div className="seoi-hub-card__badge">Mapping</div>
+            <h2 className="seoi-orders-card__title">Map PayPal order</h2>
+            <p className="seoi-orders-card__copy">
+              Paste the PayPal Order ID from your PayPal dashboard before we can
+              send tracking for this shipment.
+            </p>
+            <s-text-field
+              label="PayPal Order ID"
+              value={paypalOrderId}
+              onChange={(e: Event) =>
+                setPaypalOrderId((e.target as HTMLInputElement).value)
+              }
+            />
+            <s-stack direction="inline" gap="base">
+              <s-button onClick={() => submitMap(mappingOrderId)}>
+                Save mapping →
+              </s-button>
+              <s-button
+                variant="tertiary"
+                onClick={() => setMappingOrderId(null)}
+              >
+                Cancel
+              </s-button>
+            </s-stack>
+          </section>
+        )}
+      </div>
     </s-page>
   );
 }

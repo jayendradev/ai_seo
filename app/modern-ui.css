@@ -1435,6 +1435,68 @@ body {
   width: 100%;
 }
 
+.seoi-orders-page {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.seoi-orders-card {
+  padding: 20px;
+  border: 1px solid var(--seoi-border);
+  border-radius: 16px;
+  background: var(--seoi-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.seoi-orders-card__title {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.seoi-orders-card__copy {
+  margin: 6px 0 14px;
+  color: var(--seoi-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.seoi-orders-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seoi-orders-filter {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  line-height: 34px !important;
+}
+
+.seoi-orders-filter--active {
+  background: #eef2ff !important;
+  border-color: #a5b4fc !important;
+  color: #3730a3 !important;
+}
+
+.seoi-orders-empty {
+  padding: 18px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--seoi-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.seoi-orders-table-wrap {
+  overflow-x: auto;
+}
+
 .seoi-workspace-nav__link {
   height: 34px !important;
   min-height: 34px !important;

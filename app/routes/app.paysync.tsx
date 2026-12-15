@@ -40,6 +40,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 const WORKSPACE_LINKS = [
+  { label: "← Home", href: "/app" },
   { label: "Overview", href: "/app/paysync" },
   { label: "Orders", href: "/app/paysync/orders" },
   { label: "Sync queue", href: "/app/paysync/queue" },
@@ -48,6 +49,7 @@ const WORKSPACE_LINKS = [
 ] as const;
 
 function workspaceLinkActive(pathname: string, href: string) {
+  if (href === "/app") return pathname === "/app" || pathname === "/app/";
   if (href === "/app/paysync") return pathname === "/app/paysync";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
