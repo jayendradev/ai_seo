@@ -215,7 +215,7 @@ export default function OverviewPage() {
   }, [fetcher.data, fetcher.state, shopify]);
 
   return (
-    <s-page heading={`Hello ${shopName} 👋`}>
+    <s-page heading={`Hello ${shopName}`}>
       <div style={{ display: "grid", gap: "16px", paddingBottom: "24px" }}>
         <div
           style={{
@@ -226,9 +226,18 @@ export default function OverviewPage() {
             flexWrap: "wrap",
           }}
         >
-          <p style={{ margin: 0, color: "#6d7175", fontSize: "14px" }}>
-            Welcome to PaySync Tracking. Here is your store activity.
-          </p>
+          <div>
+            <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+              PAYMENTS
+            </div>
+            <p style={{ margin: 0, color: "#0f172a", fontSize: "16px", fontWeight: 700 }}>
+              PaySync — PayPal &amp; Razorpay tracking sync
+            </p>
+            <p style={{ margin: "6px 0 0", color: "#6d7175", fontSize: "14px" }}>
+              Sync Shopify fulfillment tracking to PayPal. Tag PayPal, Razorpay
+              &amp; COD orders. Does not process payments. Free plan available.
+            </p>
+          </div>
           <Pill tone={paypal.connected ? "success" : "critical"}>
             {paypal.connected
               ? `● ${formatPayPalAccountStatus(true, paypal.mode, paypal.label)}`
@@ -253,7 +262,7 @@ export default function OverviewPage() {
               fontWeight: 700,
             }}
           >
-            ⓘ Requirements for successful synchronization
+            Requirements for successful sync
           </div>
           <p
             style={{
@@ -264,9 +273,9 @@ export default function OverviewPage() {
               lineHeight: 1.5,
             }}
           >
-            Mark Shopify orders as fulfilled and include a valid tracking
-            number. PaySync sends eligible PayPal tracking updates
-            automatically.
+            Mark Shopify orders as fulfilled and add a valid tracking number.
+            PaySync then sends eligible tracking updates to PayPal automatically
+            — it never captures or refunds payments.
           </p>
         </div>
 
@@ -304,6 +313,9 @@ export default function OverviewPage() {
         <div className="paysync-dashboard-grid">
           <main style={{ display: "grid", gap: "16px", minWidth: 0 }}>
             <div style={panelStyle}>
+              <div className="seoi-hub-card__badge" style={{ marginBottom: "12px" }}>
+                Account
+              </div>
               <div className="paysync-plan-grid">
                 <div>
                   <div
@@ -387,8 +399,11 @@ export default function OverviewPage() {
                 }}
               >
                 <div>
+                  <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                    Setup
+                  </div>
                   <h2 style={{ margin: 0, fontSize: "16px" }}>
-                    PayPal tracking best practices
+                    PayPal tracking — setup checklist
                   </h2>
                   <p
                     style={{
@@ -397,7 +412,7 @@ export default function OverviewPage() {
                       fontSize: "13px",
                     }}
                   >
-                    Complete these steps for reliable automatic sync.
+                    Complete these steps for reliable automatic tracking sync.
                   </p>
                 </div>
                 <span style={{ color: "#6d7175", fontSize: "12px" }}>
@@ -455,6 +470,9 @@ export default function OverviewPage() {
                 }}
               >
                 <div>
+                  <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                    Import
+                  </div>
                   <h2 style={{ margin: 0, fontSize: "16px" }}>
                     Sync your previous orders
                   </h2>
@@ -465,9 +483,9 @@ export default function OverviewPage() {
                       fontSize: "13px",
                     }}
                   >
-                    Process orders from the last 30 days (PayPal, COD, Razorpay,
-                    and other payment methods). PayPal tracking sync still only
-                    applies to PayPal orders.
+                    Import orders from the last 30 days (PayPal, COD, Razorpay,
+                    and other methods). Tracking sync to PayPal still only runs
+                    for PayPal-paid orders after fulfillment.
                   </p>
                 </div>
                 <fetcher.Form method="POST">
@@ -477,7 +495,7 @@ export default function OverviewPage() {
                     variant="primary"
                     {...(fetcher.state !== "idle" ? { loading: true } : {})}
                   >
-                    Process old orders
+                    Process old orders →
                   </s-button>
                 </fetcher.Form>
               </div>
@@ -492,7 +510,12 @@ export default function OverviewPage() {
                   marginBottom: "16px",
                 }}
               >
-                <h2 style={{ margin: 0, fontSize: "16px" }}>Summary</h2>
+                <div>
+                  <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                    Summary
+                  </div>
+                  <h2 style={{ margin: 0, fontSize: "16px" }}>Sync activity</h2>
+                </div>
                 <Pill tone="neutral">All time</Pill>
               </div>
               <div className="paysync-summary-grid">
@@ -527,8 +550,15 @@ export default function OverviewPage() {
                   marginBottom: "14px",
                 }}
               >
-                <h2 style={{ margin: 0, fontSize: "16px" }}>Latest activity</h2>
-                <s-link href={withEmbeddedSearch("/app/paysync/orders", search)}>View all orders</s-link>
+                <div>
+                  <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                    Orders
+                  </div>
+                  <h2 style={{ margin: 0, fontSize: "16px" }}>Latest activity</h2>
+                </div>
+                <s-link href={withEmbeddedSearch("/app/paysync/orders", search)}>
+                  View all orders →
+                </s-link>
               </div>
               {stats.recent.length > 0 ? (
                 <s-table>
@@ -598,7 +628,8 @@ export default function OverviewPage() {
                     fontSize: "13px",
                   }}
                 >
-                  Orders will appear here once Shopify webhooks are processed.
+                  No orders yet. Click <strong>Process old orders →</strong> or
+                  wait for new Shopify order webhooks.
                 </div>
               )}
             </div>
@@ -606,6 +637,9 @@ export default function OverviewPage() {
 
           <aside style={{ display: "grid", alignContent: "start", gap: "16px" }}>
             <div style={panelStyle}>
+              <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                Settings
+              </div>
               <h2 style={{ margin: "0 0 12px", fontSize: "16px" }}>
                 Explore sync settings
               </h2>
@@ -620,12 +654,17 @@ export default function OverviewPage() {
                 Control notifications, tagging, retention, and carrier
                 behavior.
               </p>
-              <s-link href={withEmbeddedSearch("/app/paysync/settings", search)}>Go to settings →</s-link>
+              <s-link href={withEmbeddedSearch("/app/paysync/settings", search)}>
+                Go to settings →
+              </s-link>
             </div>
 
             <div style={panelStyle}>
+              <div className="seoi-hub-card__badge" style={{ marginBottom: "8px" }}>
+                Resources
+              </div>
               <h2 style={{ margin: "0 0 12px", fontSize: "16px" }}>
-                Resources & support
+                Resources &amp; support
               </h2>
               <div style={{ display: "grid", gap: "10px" }}>
                 {[
