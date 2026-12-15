@@ -52,8 +52,8 @@ export default function HomeHub() {
     <s-page heading="Home">
       <s-section>
         <p className="seoi-hub-intro">
-          All-in-One Shopify App — AI SEO, Product Images, Inventory and Payment
-          Sync.
+          All-in-One Shopify App — AI SEO, AI Product Images, Inventory and
+          Payment Sync.
         </p>
         <div className={`seoi-hub-grid${showPaySync ? "" : " seoi-hub-grid--seo-only"}`}>
           <article className="seoi-hub-card seoi-hub-card--seo">
