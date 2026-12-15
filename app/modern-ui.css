@@ -1572,6 +1572,318 @@ button.seoi-home-link:hover {
   border-color: #0d9488 !important;
 }
 
+.seoi-queue-page,
+.seoi-accounts-page {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.seoi-queue-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seoi-queue-metric {
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.seoi-queue-metric__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seoi-queue-metric__icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.seoi-queue-metric__value {
+  display: block;
+  color: #0f172a;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.seoi-queue-metric--queued .seoi-queue-metric__icon {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.seoi-queue-metric--retrying .seoi-queue-metric__icon {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.seoi-queue-metric--success .seoi-queue-metric__icon {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.seoi-queue-metric--mapping .seoi-queue-metric__icon {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.seoi-queue-metric--failed .seoi-queue-metric__icon {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.seoi-queue-order {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.seoi-queue-tracking {
+  color: #2563eb;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.seoi-queue-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.seoi-queue-pill--success {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.seoi-queue-pill--warning {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.seoi-queue-pill--critical {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.seoi-queue-pill--info {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.seoi-queue-pill--neutral {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.seoi-accounts-paypal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.seoi-accounts-form {
+  display: grid;
+  gap: 4px;
+  max-width: 480px;
+}
+
+.seoi-accounts-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.seoi-accounts-req {
+  color: #dc2626;
+}
+
+.seoi-accounts-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.seoi-accounts-input:focus {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 1px;
+  border-color: #818cf8;
+}
+
+.seoi-accounts-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seoi-accounts-why {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.seoi-accounts-why__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 120px;
+  margin-bottom: 16px;
+}
+
+.seoi-accounts-why__screen {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 92px;
+  border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(145deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 12px 24px rgba(79, 70, 229, 0.28);
+}
+
+.seoi-accounts-why__shield {
+  position: absolute;
+  right: 18%;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.35);
+}
+
+.seoi-accounts-why__title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.seoi-accounts-why__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.seoi-accounts-why__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.seoi-accounts-why__check {
+  flex: 0 0 auto;
+  color: #059669;
+  font-weight: 800;
+}
+
+.seoi-accounts-info {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.seoi-accounts-list {
+  display: grid;
+  gap: 12px;
+}
+
+.seoi-accounts-item {
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.seoi-accounts-item__head {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.seoi-accounts-item__meta {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.seoi-accounts-rename {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  max-width: 420px;
+}
+
+.seoi-accounts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seoi-accounts-details {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.seoi-accounts-details > summary {
+  cursor: pointer;
+  color: #4338ca;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
 @media (max-width: 900px) {
   .seoi-dashboard-grid {
     grid-template-columns: 1fr;
@@ -1583,6 +1895,14 @@ button.seoi-home-link:hover {
   }
 
   .seoi-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seoi-queue-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seoi-accounts-paypal-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1599,7 +1919,8 @@ button.seoi-home-link:hover {
   .seoi-stat-grid,
   .seoi-tool-grid,
   .seoi-plan-grid,
-  .seoi-hub-grid {
+  .seoi-hub-grid,
+  .seoi-queue-metrics {
     grid-template-columns: 1fr;
   }
 }

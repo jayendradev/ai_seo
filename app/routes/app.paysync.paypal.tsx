@@ -1,4 +1,4 @@
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect } from "react";
 import type {
   ActionFunctionArgs,
   HeadersFunction,
@@ -62,7 +62,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const makeDefault = form.get("makeDefault") === "on";
 
     if (!clientId || !clientSecret) {
-      return { success: false, message: "Client ID and Client Secret are required" };
+      return {
+        success: false,
+        message: "Client ID and Client Secret are required",
+      };
     }
 
     const connection = await paypalConnectionRepository.create(shop.id, {
@@ -221,17 +224,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { success: false, message: "Unknown intent" };
 };
 
-const fieldStyle: CSSProperties = {
-  display: "block",
-  width: "100%",
-  maxWidth: "480px",
-  padding: "10px 12px",
-  marginTop: "6px",
-  marginBottom: "16px",
-  border: "1px solid #c9cccf",
-  borderRadius: "8px",
-  fontSize: "14px",
-};
+const WHY_PAYPAL = [
+  "Automatically sync tracking to PayPal",
+  "Keep your customers updated",
+  "Reduce support requests",
+  "Works in Test (Sandbox) and Live mode",
+] as const;
 
 export default function PaymentAccountsPage() {
   const data = useLoaderData<typeof loader>();
@@ -248,54 +246,157 @@ export default function PaymentAccountsPage() {
 
   return (
     <s-page heading="Payment accounts">
-      <s-section heading="PayPal accounts">
-        <s-paragraph>
-          Add one or more PayPal apps. Use <strong>Test</strong> keys while
-          testing, and <strong>Live</strong> keys for real orders. Set an{" "}
-          <strong>account name</strong> (your shop / PayPal business name) so it
-          shows on the dashboard instead of a generic label.
-        </s-paragraph>
+      <div className="seoi-accounts-page">
+        <section className="seoi-orders-card">
+          <div className="seoi-accounts-paypal-grid">
+            <div>
+              <div className="seoi-hub-card__badge">PayPal</div>
+              <h2 className="seoi-orders-card__title">Add PayPal account</h2>
+              <p className="seoi-orders-card__copy">
+                PayPal Developer → Apps &amp; Credentials → copy Client ID and
+                Secret. For real customers choose <strong>Live</strong> and use
+                Live API keys.
+              </p>
 
-        {data.paypalAccounts.length === 0 ? (
-          <s-banner tone="warning">
-            <s-paragraph>No PayPal account connected yet.</s-paragraph>
-          </s-banner>
-        ) : (
-          <s-stack direction="block" gap="base">
-            {data.paypalAccounts.map((account) => (
-              <s-box
-                key={account.id}
-                padding="base"
-                borderWidth="base"
-                borderRadius="base"
-              >
-                <s-stack direction="block" gap="small">
-                  <s-paragraph>
+              <fetcher.Form method="POST" className="seoi-accounts-form">
+                <input type="hidden" name="intent" value="paypal-add" />
+                <label className="seoi-accounts-label" htmlFor="paypal-label">
+                  Account name <span className="seoi-accounts-req">*</span>
+                  <input
+                    id="paypal-label"
+                    className="seoi-accounts-input"
+                    name="label"
+                    type="text"
+                    placeholder="e.g. My Store PayPal"
+                    required
+                  />
+                </label>
+                <label className="seoi-accounts-label" htmlFor="paypal-mode">
+                  Mode <span className="seoi-accounts-req">*</span>
+                  <select
+                    id="paypal-mode"
+                    className="seoi-accounts-input"
+                    name="mode"
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value as PayPalMode)}
+                  >
+                    <option value="SANDBOX">Test (Sandbox)</option>
+                    <option value="LIVE">Live (real payments)</option>
+                  </select>
+                </label>
+                <label
+                  className="seoi-accounts-label"
+                  htmlFor="paypal-client-id"
+                >
+                  Client ID <span className="seoi-accounts-req">*</span>
+                  <input
+                    id="paypal-client-id"
+                    className="seoi-accounts-input"
+                    name="clientId"
+                    type="text"
+                    autoComplete="off"
+                    placeholder="Paste Client ID from PayPal"
+                    required
+                  />
+                </label>
+                <label
+                  className="seoi-accounts-label"
+                  htmlFor="paypal-client-secret"
+                >
+                  Client Secret <span className="seoi-accounts-req">*</span>
+                  <input
+                    id="paypal-client-secret"
+                    className="seoi-accounts-input"
+                    name="clientSecret"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Paste Secret from PayPal"
+                    required
+                  />
+                </label>
+                <label className="seoi-accounts-check" htmlFor="paypal-default">
+                  <input
+                    id="paypal-default"
+                    name="makeDefault"
+                    type="checkbox"
+                    defaultChecked
+                  />
+                  Use as default for tracking sync
+                </label>
+                <s-button
+                  type="submit"
+                  variant="primary"
+                  {...(isLoading ? { loading: true } : {})}
+                >
+                  + Add PayPal account
+                </s-button>
+              </fetcher.Form>
+            </div>
+
+            <aside className="seoi-accounts-why">
+              <div className="seoi-accounts-why__visual" aria-hidden>
+                <div className="seoi-accounts-why__screen">PayPal</div>
+                <div className="seoi-accounts-why__shield">✓</div>
+              </div>
+              <h3 className="seoi-accounts-why__title">Why connect PayPal?</h3>
+              <ul className="seoi-accounts-why__list">
+                {WHY_PAYPAL.map((item) => (
+                  <li key={item}>
+                    <span className="seoi-accounts-why__check" aria-hidden>
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section className="seoi-orders-card">
+          <div className="seoi-hub-card__badge">Connected</div>
+          <h2 className="seoi-orders-card__title">PayPal accounts</h2>
+          <p className="seoi-orders-card__copy">
+            Connected apps used for tracking sync. Set a default and rename so
+            the dashboard shows your shop name.
+          </p>
+
+          {data.paypalAccounts.length === 0 ? (
+            <div className="seoi-accounts-info">
+              No PayPal account connected yet.
+            </div>
+          ) : (
+            <div className="seoi-accounts-list">
+              {data.paypalAccounts.map((account) => (
+                <div key={account.id} className="seoi-accounts-item">
+                  <div className="seoi-accounts-item__head">
                     <strong>{account.label}</strong>
-                    {account.isDefault ? " · Default" : ""}
-                    {" · "}
-                    {formatPayPalMode(account.mode)}
-                  </s-paragraph>
-                  <s-paragraph>
-                    Connected {new Date(account.connectedAt).toLocaleString()}
-                  </s-paragraph>
+                    <span className="seoi-accounts-item__meta">
+                      {account.isDefault ? "Default · " : ""}
+                      {formatPayPalMode(account.mode)} · Connected{" "}
+                      {new Date(account.connectedAt).toLocaleString()}
+                    </span>
+                  </div>
                   {account.lastValidationError ? (
                     <s-banner tone="warning">
                       <s-paragraph>{account.lastValidationError}</s-paragraph>
                     </s-banner>
                   ) : null}
-                  <fetcher.Form method="POST">
+                  <fetcher.Form method="POST" className="seoi-accounts-rename">
                     <input type="hidden" name="intent" value="paypal-rename" />
                     <input type="hidden" name="accountId" value={account.id} />
-                    <label htmlFor={`paypal-rename-${account.id}`}>
-                      <strong>Account name</strong>
+                    <label
+                      className="seoi-accounts-label"
+                      htmlFor={`paypal-rename-${account.id}`}
+                    >
+                      Account name
                       <input
                         id={`paypal-rename-${account.id}`}
+                        className="seoi-accounts-input"
                         name="label"
                         type="text"
                         defaultValue={account.label}
                         placeholder="e.g. My Store PayPal"
-                        style={fieldStyle}
                       />
                     </label>
                     <s-button
@@ -306,12 +407,24 @@ export default function PaymentAccountsPage() {
                       Save name
                     </s-button>
                   </fetcher.Form>
-                  <s-stack direction="inline" gap="base">
+                  <div className="seoi-accounts-actions">
                     {!account.isDefault ? (
                       <fetcher.Form method="POST">
-                        <input type="hidden" name="intent" value="paypal-set-default" />
-                        <input type="hidden" name="accountId" value={account.id} />
-                        <s-button type="submit" variant="secondary" {...(isLoading ? { loading: true } : {})}>
+                        <input
+                          type="hidden"
+                          name="intent"
+                          value="paypal-set-default"
+                        />
+                        <input
+                          type="hidden"
+                          name="accountId"
+                          value={account.id}
+                        />
+                        <s-button
+                          type="submit"
+                          variant="secondary"
+                          {...(isLoading ? { loading: true } : {})}
+                        >
                           Set default
                         </s-button>
                       </fetcher.Form>
@@ -319,208 +432,186 @@ export default function PaymentAccountsPage() {
                     <fetcher.Form method="POST">
                       <input type="hidden" name="intent" value="paypal-test" />
                       <input type="hidden" name="accountId" value={account.id} />
-                      <s-button type="submit" variant="tertiary" {...(isLoading ? { loading: true } : {})}>
+                      <s-button
+                        type="submit"
+                        variant="tertiary"
+                        {...(isLoading ? { loading: true } : {})}
+                      >
                         Test
                       </s-button>
                     </fetcher.Form>
                     <fetcher.Form method="POST">
-                      <input type="hidden" name="intent" value="paypal-delete" />
+                      <input
+                        type="hidden"
+                        name="intent"
+                        value="paypal-delete"
+                      />
                       <input type="hidden" name="accountId" value={account.id} />
-                      <s-button type="submit" variant="tertiary" tone="critical" {...(isLoading ? { loading: true } : {})}>
+                      <s-button
+                        type="submit"
+                        variant="tertiary"
+                        tone="critical"
+                        {...(isLoading ? { loading: true } : {})}
+                      >
                         Remove
                       </s-button>
                     </fetcher.Form>
-                  </s-stack>
-                </s-stack>
-              </s-box>
-            ))}
-          </s-stack>
-        )}
-      </s-section>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
 
-      <s-section heading="Add PayPal account">
-        <s-paragraph>
-          PayPal Developer → Apps &amp; Credentials → copy Client ID and Secret.
-          For real customers choose <strong>Live</strong> and use Live API keys.
-        </s-paragraph>
-        <fetcher.Form method="POST">
-          <input type="hidden" name="intent" value="paypal-add" />
-          <label htmlFor="paypal-label">
-            <strong>Account name</strong>
-            <input
-              id="paypal-label"
-              name="label"
-              type="text"
-              placeholder="e.g. My Store PayPal"
-              required
-              style={fieldStyle}
-            />
-          </label>
-          <label htmlFor="paypal-mode">
-            <strong>Mode</strong>
-            <select
-              id="paypal-mode"
-              name="mode"
-              value={mode}
-              onChange={(e) => setMode(e.target.value as PayPalMode)}
-              style={fieldStyle}
-            >
-              <option value="SANDBOX">Test (Sandbox)</option>
-              <option value="LIVE">Live (real payments)</option>
-            </select>
-          </label>
-          <label htmlFor="paypal-client-id">
-            <strong>Client ID</strong>
-            <input
-              id="paypal-client-id"
-              name="clientId"
-              type="text"
-              autoComplete="off"
-              placeholder="Paste Client ID from PayPal"
-              style={fieldStyle}
-            />
-          </label>
-          <label htmlFor="paypal-client-secret">
-            <strong>Client Secret</strong>
-            <input
-              id="paypal-client-secret"
-              name="clientSecret"
-              type="password"
-              autoComplete="off"
-              placeholder="Paste Secret from PayPal"
-              style={fieldStyle}
-            />
-          </label>
-          <label
-            htmlFor="paypal-default"
-            style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16 }}
-          >
-            <input id="paypal-default" name="makeDefault" type="checkbox" defaultChecked />
-            Use as default for tracking sync
-          </label>
-          <s-button type="submit" variant="primary" {...(isLoading ? { loading: true } : {})}>
-            Add PayPal account
-          </s-button>
-        </fetcher.Form>
-      </s-section>
+        <section className="seoi-orders-card">
+          <div className="seoi-hub-card__badge">Razorpay</div>
+          <h2 className="seoi-orders-card__title">Razorpay accounts</h2>
+          <p className="seoi-orders-card__copy">
+            Optional: store Razorpay API keys for this shop. Orders paid with
+            Razorpay still appear in the Orders list from Shopify; keys are for
+            future Razorpay API features.
+          </p>
 
-      <s-section heading="Razorpay accounts">
-        <s-paragraph>
-          Optional: store Razorpay API keys for this shop. Orders paid with
-          Razorpay still appear in the Orders list from Shopify; keys are for
-          future Razorpay API features. Tracking sync to PayPal still uses the
-          default PayPal account only.
-        </s-paragraph>
-
-        {data.razorpayAccounts.length === 0 ? (
-          <s-banner tone="info">
-            <s-paragraph>No Razorpay account connected yet.</s-paragraph>
-          </s-banner>
-        ) : (
-          <s-stack direction="block" gap="base">
-            {data.razorpayAccounts.map((account) => (
-              <s-box
-                key={account.id}
-                padding="base"
-                borderWidth="base"
-                borderRadius="base"
-              >
-                <s-stack direction="block" gap="small">
-                  <s-paragraph>
+          {data.razorpayAccounts.length === 0 ? (
+            <div className="seoi-accounts-info">
+              No Razorpay account connected yet.
+            </div>
+          ) : (
+            <div className="seoi-accounts-list">
+              {data.razorpayAccounts.map((account) => (
+                <div key={account.id} className="seoi-accounts-item">
+                  <div className="seoi-accounts-item__head">
                     <strong>{account.label}</strong>
-                    {account.isDefault ? " · Default" : ""}
-                  </s-paragraph>
-                  <s-paragraph>
-                    Connected {new Date(account.connectedAt).toLocaleString()}
-                  </s-paragraph>
+                    <span className="seoi-accounts-item__meta">
+                      {account.isDefault ? "Default · " : ""}
+                      Connected {new Date(account.connectedAt).toLocaleString()}
+                    </span>
+                  </div>
                   {account.lastValidationError ? (
                     <s-banner tone="warning">
                       <s-paragraph>{account.lastValidationError}</s-paragraph>
                     </s-banner>
                   ) : null}
-                  <s-stack direction="inline" gap="base">
+                  <div className="seoi-accounts-actions">
                     {!account.isDefault ? (
                       <fetcher.Form method="POST">
-                        <input type="hidden" name="intent" value="razorpay-set-default" />
-                        <input type="hidden" name="accountId" value={account.id} />
-                        <s-button type="submit" variant="secondary" {...(isLoading ? { loading: true } : {})}>
+                        <input
+                          type="hidden"
+                          name="intent"
+                          value="razorpay-set-default"
+                        />
+                        <input
+                          type="hidden"
+                          name="accountId"
+                          value={account.id}
+                        />
+                        <s-button
+                          type="submit"
+                          variant="secondary"
+                          {...(isLoading ? { loading: true } : {})}
+                        >
                           Set default
                         </s-button>
                       </fetcher.Form>
                     ) : null}
                     <fetcher.Form method="POST">
-                      <input type="hidden" name="intent" value="razorpay-test" />
+                      <input
+                        type="hidden"
+                        name="intent"
+                        value="razorpay-test"
+                      />
                       <input type="hidden" name="accountId" value={account.id} />
-                      <s-button type="submit" variant="tertiary" {...(isLoading ? { loading: true } : {})}>
+                      <s-button
+                        type="submit"
+                        variant="tertiary"
+                        {...(isLoading ? { loading: true } : {})}
+                      >
                         Test
                       </s-button>
                     </fetcher.Form>
                     <fetcher.Form method="POST">
-                      <input type="hidden" name="intent" value="razorpay-delete" />
+                      <input
+                        type="hidden"
+                        name="intent"
+                        value="razorpay-delete"
+                      />
                       <input type="hidden" name="accountId" value={account.id} />
-                      <s-button type="submit" variant="tertiary" tone="critical" {...(isLoading ? { loading: true } : {})}>
+                      <s-button
+                        type="submit"
+                        variant="tertiary"
+                        tone="critical"
+                        {...(isLoading ? { loading: true } : {})}
+                      >
                         Remove
                       </s-button>
                     </fetcher.Form>
-                  </s-stack>
-                </s-stack>
-              </s-box>
-            ))}
-          </s-stack>
-        )}
-      </s-section>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
-      <s-section heading="Add Razorpay account">
-        <s-paragraph>
-          Razorpay Dashboard → Settings → API Keys → copy Key ID and Key Secret.
-        </s-paragraph>
-        <fetcher.Form method="POST">
-          <input type="hidden" name="intent" value="razorpay-add" />
-          <label htmlFor="rzp-label">
-            <strong>Account name</strong>
-            <input
-              id="rzp-label"
-              name="label"
-              type="text"
-              placeholder="e.g. Main Razorpay"
-              defaultValue="Razorpay"
-              style={fieldStyle}
-            />
-          </label>
-          <label htmlFor="rzp-key-id">
-            <strong>Key ID</strong>
-            <input
-              id="rzp-key-id"
-              name="keyId"
-              type="text"
-              autoComplete="off"
-              placeholder="rzp_live_… or rzp_test_…"
-              style={fieldStyle}
-            />
-          </label>
-          <label htmlFor="rzp-key-secret">
-            <strong>Key Secret</strong>
-            <input
-              id="rzp-key-secret"
-              name="keySecret"
-              type="password"
-              autoComplete="off"
-              placeholder="Paste Key Secret"
-              style={fieldStyle}
-            />
-          </label>
-          <label
-            htmlFor="rzp-default"
-            style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16 }}
-          >
-            <input id="rzp-default" name="makeDefault" type="checkbox" defaultChecked />
-            Use as default Razorpay account
-          </label>
-          <s-button type="submit" variant="primary" {...(isLoading ? { loading: true } : {})}>
-            Add Razorpay account
-          </s-button>
-        </fetcher.Form>
-      </s-section>
+          <details className="seoi-accounts-details">
+            <summary>Add Razorpay account</summary>
+            <p className="seoi-orders-card__copy">
+              Razorpay Dashboard → Settings → API Keys → copy Key ID and Key
+              Secret.
+            </p>
+            <fetcher.Form method="POST" className="seoi-accounts-form">
+              <input type="hidden" name="intent" value="razorpay-add" />
+              <label className="seoi-accounts-label" htmlFor="rzp-label">
+                Account name
+                <input
+                  id="rzp-label"
+                  className="seoi-accounts-input"
+                  name="label"
+                  type="text"
+                  placeholder="e.g. Main Razorpay"
+                  defaultValue="Razorpay"
+                />
+              </label>
+              <label className="seoi-accounts-label" htmlFor="rzp-key-id">
+                Key ID
+                <input
+                  id="rzp-key-id"
+                  className="seoi-accounts-input"
+                  name="keyId"
+                  type="text"
+                  autoComplete="off"
+                  placeholder="rzp_live_… or rzp_test_…"
+                />
+              </label>
+              <label className="seoi-accounts-label" htmlFor="rzp-key-secret">
+                Key Secret
+                <input
+                  id="rzp-key-secret"
+                  className="seoi-accounts-input"
+                  name="keySecret"
+                  type="password"
+                  autoComplete="off"
+                  placeholder="Paste Key Secret"
+                />
+              </label>
+              <label className="seoi-accounts-check" htmlFor="rzp-default">
+                <input
+                  id="rzp-default"
+                  name="makeDefault"
+                  type="checkbox"
+                  defaultChecked
+                />
+                Use as default Razorpay account
+              </label>
+              <s-button
+                type="submit"
+                variant="primary"
+                {...(isLoading ? { loading: true } : {})}
+              >
+                + Add Razorpay account
+              </s-button>
+            </fetcher.Form>
+          </details>
+        </section>
+      </div>
     </s-page>
   );
 }
