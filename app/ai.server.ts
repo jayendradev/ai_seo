@@ -14,8 +14,9 @@ const OPENAI_PROMPT_ID =
 /** Must be Allow-listed on the OpenAI project (Model usage). */
 export const TEXT_MODEL =
   process.env.OPENAI_CHAT_MODEL?.trim() || "gpt-5.4-mini";
+/** Fast GPT Image model. Override with OPENAI_IMAGE_MODEL if needed (e.g. gpt-image-1.5). */
 export const IMAGE_MODEL =
-  process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-1-mini";
+  process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-2.6-flare";
 
 /** Lazy client so `.env` is loaded before the key is read (same key as text + CLI test). */
 function getOpenAI(): OpenAI {
