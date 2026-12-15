@@ -231,6 +231,7 @@ body {
 
 .seoi-tool-card {
   display: flex;
+  min-height: 220px;
   flex-direction: column;
   padding: 20px;
   border: 1px solid var(--seoi-border);
@@ -243,10 +244,28 @@ body {
     transform 160ms ease;
 }
 
+.seoi-tool-card--highlight {
+  border-color: #c4b5fd;
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%);
+  box-shadow: 0 10px 28px rgba(109, 40, 217, 0.08);
+}
+
 .seoi-tool-card:hover {
   border-color: #c7d2fe;
   box-shadow: var(--seoi-shadow);
   transform: translateY(-2px);
+}
+
+.seoi-tool-badge--neutral {
+  color: #475569 !important;
+  background: #f1f5f9 !important;
+}
+
+.seoi-tool-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 14px;
 }
 
 .seoi-tool-card__icon {
