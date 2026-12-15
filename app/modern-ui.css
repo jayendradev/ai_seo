@@ -321,6 +321,33 @@ body {
   content: "";
 }
 
+.seoi-status--ok {
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.seoi-panel__eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.seoi-panel__meta {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .seoi-callout {
   padding: 14px 16px;
   border: 1px solid #c7d2fe;

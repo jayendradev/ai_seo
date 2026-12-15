@@ -736,27 +736,36 @@ export default function Index() {
         <SeoHomeButton />
         <div className="seoi-page-hero">
           <div className="seoi-page-hero__content">
+            <span className="seoi-hub-card__badge">Images</span>
             <span className="seoi-eyebrow">AI-powered store optimization</span>
             <h2>Bulk ALT text &amp; image SEO</h2>
-            <p>
+            <p className="seoi-hub-intro" style={{ marginBottom: 0 }}>
               Scan your catalog, generate AI ALT text in bulk, and publish fixes
-              to Shopify — up to {bulkAlt.batchLimit} images per batch.
+              to Shopify — up to {bulkAlt.batchLimit} images per batch. Free plan
+              available.
             </p>
           </div>
-          <span className="seoi-status">Store connected</span>
+          <span className="seoi-status seoi-status--ok">Store connected</span>
         </div>
 
         <div className="seoi-dashboard-grid">
           <section className="seoi-panel seoi-panel--accent">
             <div className="seoi-panel__top">
               <div>
-                <div className="seoi-panel__icon">AI</div>
+                <div className="seoi-panel__eyebrow">Scan</div>
                 <h3>Scan product image SEO</h3>
                 <p className="seoi-panel__copy">
                   Review up to 50 products and 10 images each for missing,
-                  duplicate, or weak ALT text. Turn every issue into an
-                  actionable AI suggestion.
+                  duplicate, or weak ALT text. Turn every issue into an AI
+                  suggestion you can apply.
                 </p>
+                {latestScanRun ? (
+                  <p className="seoi-panel__meta">
+                    Last scan: {latestScanRun.productsScanned} products ·{" "}
+                    {latestScanRun.imagesScanned} images ·{" "}
+                    {latestScanRun.issuesOpen} open issues
+                  </p>
+                ) : null}
               </div>
               <button
                 className="seoi-primary-action"
@@ -766,7 +775,7 @@ export default function Index() {
                   fetcher.submit({ intent: "scan_now" }, { method: "post" })
                 }
               >
-                {isScanning ? "Scanning…" : "Analyze store"}
+                {isScanning ? "Scanning…" : "Analyze store →"}
               </button>
             </div>
             {isScanning ? (
@@ -783,6 +792,7 @@ export default function Index() {
           <section className="seoi-panel">
             <div className="seoi-section-heading">
               <div>
+                <div className="seoi-hub-card__badge">Health</div>
                 <h3>Image SEO health</h3>
                 <p>Based on the latest completed image scan.</p>
               </div>
@@ -807,7 +817,7 @@ export default function Index() {
                 <span>
                   {latestScanRun
                     ? `${latestScanRun.imagesScanned} images checked across ${latestScanRun.productsScanned} products.`
-                    : "Your score and recommendations will appear here."}
+                    : "Your score and recommendations will appear here after Analyze store."}
                 </span>
               </div>
             </div>
@@ -817,18 +827,23 @@ export default function Index() {
         <section className="seoi-section-card seoi-bulk-alt">
           <div className="seoi-section-heading">
             <div>
-              <h3>Bulk ALT text</h3>
+              <div className="seoi-hub-card__badge">Workflow</div>
+              <h3>Bulk ALT text — 3 steps</h3>
               <p>
                 Fix missing or short ALT across your latest scan — no need to
                 select rows one by one.
               </p>
             </div>
-            <span className="seoi-status">3 steps</span>
+            <span className="seoi-status">
+              {bulkAlt.applyCount > 0
+                ? `${bulkAlt.applyCount} ready to apply`
+                : "3 steps"}
+            </span>
           </div>
           <ol className="seoi-billing-steps">
             <li>
-              <strong>Analyze store</strong> — scans up to 50 products (10
-              images each).
+              <strong>Analyze store</strong> — scan up to 50 products (10 images
+              each) for missing, short, or duplicate ALT.
             </li>
             <li>
               <strong>Generate all missing ALT</strong> — AI writes ALT for
@@ -839,10 +854,10 @@ export default function Index() {
               .
             </li>
             <li>
-              <strong>Apply all to Shopify</strong> — publishes ALT to product
+              <strong>Apply all to Shopify</strong> — publish ALT to product
               media
               {bulkAlt.hasScan
-                ? ` (up to ${bulkAlt.applyCount} open issues)`
+                ? ` (${bulkAlt.applyCount} waiting)`
                 : ""}
               .
             </li>
@@ -856,7 +871,7 @@ export default function Index() {
                 fetcher.submit({ intent: "scan_now" }, { method: "post" })
               }
             >
-              {isScanning ? "Scanning…" : "1. Analyze store"}
+              {isScanning ? "Scanning…" : "1. Analyze store →"}
             </button>
             <button
               className="seoi-nav-button seoi-nav-button--secondary"
@@ -877,7 +892,7 @@ export default function Index() {
             >
               {isGeneratingSuggestions
                 ? "Generating…"
-                : `2. Generate all missing ALT (${Math.min(bulkAlt.missingCount, bulkAlt.batchLimit)})`}
+                : `2. Generate missing ALT (${Math.min(bulkAlt.missingCount, bulkAlt.batchLimit)}) →`}
             </button>
             <button
               className="seoi-nav-button seoi-nav-button--primary"
@@ -898,13 +913,20 @@ export default function Index() {
             >
               {isApplyingSuggestions
                 ? "Applying…"
-                : `3. Apply all to Shopify (${bulkAlt.applyCount})`}
+                : `3. Apply all to Shopify (${bulkAlt.applyCount}) →`}
             </button>
           </div>
           {bulkQuotaBlocked ? (
             <p className="seoi-plan-card__note">
               Free AI quota reached — upgrade in Plans &amp; billing to continue
               bulk ALT.
+            </p>
+          ) : null}
+          {bulkAlt.applyCount > 0 ? (
+            <p className="seoi-plan-card__note">
+              Tip: you have {bulkAlt.applyCount} ALT update(s) ready — click{" "}
+              <strong>Apply all to Shopify</strong> to publish them to your
+              store.
             </p>
           ) : null}
         </section>
@@ -929,6 +951,7 @@ export default function Index() {
         <section className="seoi-section-card">
           <div className="seoi-section-heading">
             <div>
+              <div className="seoi-hub-card__badge">Results</div>
               <h3>Latest scan results</h3>
               <p>
                 Review image issues, create AI suggestions, and apply approved
@@ -939,9 +962,9 @@ export default function Index() {
               {latestScanRun?.status ?? "No scan"}
             </span>
           </div>
-          <p style={{ margin: "0 0 0.75rem", maxWidth: "42rem", color: "#6d7175", fontSize: "0.875rem" }}>
-            Alt updates use Shopify media IDs. Apply now auto-generates missing suggestions for
-            selected rows.
+          <p className="seoi-hub-intro">
+            Apply now auto-generates missing suggestions for selected rows, then
+            writes ALT to Shopify product media.
           </p>
           {!latestScanRun ? (
             <div className="seoi-empty-state">
