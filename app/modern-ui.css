@@ -1428,8 +1428,11 @@ body {
 .seoi-workspace-nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
   margin: 0 0 16px;
+  width: 100%;
 }
 
 .seoi-workspace-nav__link {
